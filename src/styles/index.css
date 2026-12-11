@@ -1,0 +1,230 @@
+@import 'tailwindcss';
+
+/* ---------------------------------------------------------------------------
+   Design tokens
+   --------------------------------------------------------------------------- */
+@theme {
+  --font-sans: 'Geist Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'Geist Mono Variable', ui-monospace, 'SFMono-Regular', 'Cascadia Code', Menlo, monospace;
+
+  /* Surfaces */
+  --color-ink-950: #08090b;
+  --color-ink-900: #0b0c0f;
+  --color-ink-850: #0f1013;
+  --color-ink-800: #131418;
+  --color-ink-700: #1a1c21;
+  --color-ink-600: #24262d;
+
+  /* Text */
+  --color-fg: #ededf0;
+  --color-fg-muted: #a0a3ad;
+  --color-fg-subtle: #81848f;
+  --color-fg-faint: #4a4d56;
+
+  /* Lines */
+  --color-line: rgb(255 255 255 / 0.07);
+  --color-line-strong: rgb(255 255 255 / 0.12);
+  --color-line-hover: rgb(255 255 255 / 0.2);
+
+  /* Accent — electric blue, used sparingly */
+  --color-accent: #4f8cff;
+  --color-accent-strong: #3b7bff;
+  --color-accent-soft: #8db6ff;
+  --color-accent-faint: rgb(79 140 255 / 0.12);
+
+  --color-success: #4ade80;
+  --color-warn: #fbbf24;
+
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --text-display: clamp(2.5rem, 1.6rem + 3.9vw, 4.75rem);
+  --text-display--line-height: 1.02;
+  --text-display--letter-spacing: -0.045em;
+
+  --text-title: clamp(1.875rem, 1.4rem + 1.9vw, 2.875rem);
+  --text-title--line-height: 1.08;
+  --text-title--letter-spacing: -0.035em;
+
+  --animate-fade-up: fade-up 0.8s var(--ease-out-soft) both;
+  --animate-dash: dash 1.6s linear infinite;
+  --animate-pulse-dot: pulse-dot 2.4s ease-in-out infinite;
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes dash {
+    to {
+      stroke-dashoffset: -24;
+    }
+  }
+  @keyframes pulse-dot {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.35;
+    }
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Base
+   --------------------------------------------------------------------------- */
+@layer base {
+  html {
+    color-scheme: dark;
+    background: var(--color-ink-950);
+    scrollbar-color: #2a2c33 transparent;
+    -webkit-text-size-adjust: 100%;
+    scroll-padding-top: 5.5rem;
+  }
+
+  body {
+    @apply font-sans text-fg antialiased;
+    background: var(--color-ink-950);
+    font-feature-settings: 'ss01', 'cv11';
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: rgb(79 140 255 / 0.35);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Components
+   --------------------------------------------------------------------------- */
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-[1180px] px-5 sm:px-8;
+  }
+
+  /* Subtle engineering grid used behind the hero and section intros */
+  .bg-grid {
+    background-image:
+      linear-gradient(to right, rgb(255 255 255 / 0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgb(255 255 255 / 0.035) 1px, transparent 1px);
+    background-size: 56px 56px;
+  }
+
+  .mask-fade-b {
+    mask-image: radial-gradient(ellipse 80% 70% at 50% 0%, #000 40%, transparent 100%);
+  }
+
+  .eyebrow {
+    @apply font-mono text-[11px] font-medium tracking-[0.18em] text-fg-subtle uppercase;
+  }
+
+  .card {
+    @apply rounded-[var(--radius-lg)] border border-line bg-ink-900;
+  }
+
+  .card-interactive {
+    @apply transition-[border-color,background-color,transform] duration-300 ease-(--ease-out-soft);
+  }
+  .card-interactive:hover {
+    @apply border-line-hover bg-ink-850;
+  }
+
+  .btn {
+    @apply inline-flex h-11 items-center justify-center gap-2 rounded-[var(--radius-sm)] px-5 text-sm font-medium whitespace-nowrap transition-[background-color,border-color,color,box-shadow] duration-200;
+  }
+  .btn-primary {
+    @apply bg-fg text-ink-950 hover:bg-white;
+    box-shadow:
+      0 0 0 1px rgb(255 255 255 / 0.1),
+      0 8px 24px -8px rgb(79 140 255 / 0.45);
+  }
+  .btn-secondary {
+    @apply border border-line-strong bg-white/[0.02] text-fg hover:border-line-hover hover:bg-white/[0.05];
+  }
+  .btn-sm {
+    @apply h-9 px-3.5 text-[13px];
+  }
+
+  .tag {
+    @apply inline-flex items-center rounded-[var(--radius-xs)] border border-line bg-white/[0.02] px-2 py-0.5 font-mono text-[11px] leading-5 text-fg-muted;
+  }
+
+  .link-underline {
+    @apply underline decoration-line-strong decoration-1 underline-offset-4 transition-colors hover:decoration-accent;
+  }
+
+  .text-gradient-accent {
+    background: linear-gradient(100deg, #ffffff 0%, var(--color-accent-soft) 45%, var(--color-accent) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  /* Scroll-reveal: content is visible by default; JS opts elements in. */
+  .reveal-init {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  .reveal-in {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity 0.8s var(--ease-out-soft),
+      transform 0.8s var(--ease-out-soft);
+    transition-delay: var(--reveal-delay, 0ms);
+  }
+
+  /* Animated data-flow lines in SVG illustrations */
+  .flow-line {
+    stroke-dasharray: 4 8;
+    animation: var(--animate-dash);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .reveal-init {
+    opacity: 1;
+    transform: none;
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "Neel Khatri — Cloud & DevOps Engineer",
+  "short_name": "Neel Khatri",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#08090b",
+  "theme_color": "#08090b",
+  "icons": [
+    { "src": "/favicon.svg", "type": "image/svg+xml", "sizes": "any" },
+    { "src": "/apple-touch-icon.png", "type": "image/png", "sizes": "180x180" },
+    { "src": "/icon-512.png", "type": "image/png", "sizes": "512x512" }
+  ]
+}
