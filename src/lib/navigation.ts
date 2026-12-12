@@ -1,18 +1,20 @@
-export interface NavItem {
+export interface SectionLink {
   label: string;
   /** Homepage section id. */
   section: string;
-  /** Route used instead of the section when not on the homepage. */
-  route?: string;
 }
 
-export const navItems: NavItem[] = [
-  { label: 'Home', section: 'top' },
-  { label: 'Projects', section: 'projects', route: '/projects' },
+/** Homepage sections listed under the "More" menu, in page order. */
+export const moreLinks: SectionLink[] = [
   { label: 'About', section: 'about' },
-  { label: 'Experience', section: 'experience' },
+  { label: 'Skills', section: 'skills' },
+  { label: 'Education', section: 'education' },
+  { label: 'Currently Exploring', section: 'exploring' },
   { label: 'Contact', section: 'contact' },
 ];
 
-/** Section groups observed for the active nav state, in page order. */
-export const observedSections = ['top', 'projects', 'about', 'experience', 'contact'];
+/**
+ * Sections observed for the active nav state, in page order. "about" lives inside
+ * the top profile section, so it is covered by "top" (Home).
+ */
+export const observedSections = ['top', ...moreLinks.map((l) => l.section).filter((s) => s !== 'about')];

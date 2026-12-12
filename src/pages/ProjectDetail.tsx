@@ -6,7 +6,6 @@ import type { CaseStudy, Project } from '../data/types';
 import { projectMeta } from '../lib/seo';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
 import { useActiveSection } from '../hooks/useActiveSection';
-import { ProjectCover } from '../components/covers/ProjectCover';
 import { ArchitectureDiagram } from '../components/diagrams/ArchitectureDiagram';
 import { GitHubIcon } from '../components/icons/BrandIcons';
 import { Reveal } from '../components/ui/Reveal';
@@ -110,14 +109,14 @@ function CaseStudyView({ project, cs }: { project: Project; cs: CaseStudy }) {
             </ol>
           </nav>
 
-          <div className="mt-10 grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
-            <div className="lg:col-span-6 animate-fade-up [animation-delay:80ms]">
+          <div className="mt-10 grid gap-12 lg:grid-cols-12 lg:gap-10">
+            <div className="lg:col-span-7 animate-fade-up [animation-delay:80ms]">
               {metaItems.length > 0 && <p className="eyebrow">{metaItems.join(' · ')}</p>}
               <h1 className="mt-4 text-[clamp(2.4rem,1.6rem+3vw,3.75rem)] leading-[1.02] font-semibold tracking-[-0.045em] text-fg">
                 {project.shortTitle}
               </h1>
               <p className="mt-3 text-[18px] tracking-[-0.01em] text-fg-muted sm:text-[20px]">{project.tagline}</p>
-              <p className="mt-6 max-w-xl text-[15.5px] leading-[1.75] text-fg-muted">{project.description}</p>
+              <p className="mt-6 max-w-2xl text-[15.5px] leading-[1.75] text-fg-muted">{project.description}</p>
               <div className="mt-8 flex flex-wrap gap-3">
                 {project.repoUrl && (
                   <a href={project.repoUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
@@ -138,11 +137,42 @@ function CaseStudyView({ project, cs }: { project: Project; cs: CaseStudy }) {
                 </a>
               </div>
             </div>
-            <div className="lg:col-span-6 animate-fade-up [animation-delay:160ms]">
-              <div className="card aspect-[16/10] overflow-hidden shadow-[0_40px_100px_-40px_rgb(0_0_0/0.9)]">
-                <ProjectCover cover={project.cover} title={project.shortTitle} />
-              </div>
-            </div>
+            <aside aria-label="Project summary" className="lg:col-span-4 lg:col-start-9 lg:self-end animate-fade-up [animation-delay:160ms]">
+              <dl className="card divide-y divide-line overflow-hidden text-[14px]">
+                {project.categories.length > 0 && (
+                  <div className="flex items-baseline justify-between gap-4 px-5 py-4">
+                    <dt className="font-mono text-[11px] tracking-wider text-fg-subtle uppercase">Category</dt>
+                    <dd className="text-right text-fg">{project.categories.map((c) => categoryLabels[c]).join(' · ')}</dd>
+                  </div>
+                )}
+                {project.year && (
+                  <div className="flex items-baseline justify-between gap-4 px-5 py-4">
+                    <dt className="font-mono text-[11px] tracking-wider text-fg-subtle uppercase">Year</dt>
+                    <dd className="text-fg tabular-nums">{project.year}</dd>
+                  </div>
+                )}
+                {project.repoUrl && (
+                  <div className="flex items-baseline justify-between gap-4 px-5 py-4">
+                    <dt className="font-mono text-[11px] tracking-wider text-fg-subtle uppercase">Repository</dt>
+                    <dd className="min-w-0">
+                      <a href={project.repoUrl} target="_blank" rel="noopener noreferrer" className="link-underline block truncate text-fg">
+                        {project.repoUrl.replace('https://github.com/', '')}
+                      </a>
+                    </dd>
+                  </div>
+                )}
+                <div className="px-5 py-4">
+                  <dt className="font-mono text-[11px] tracking-wider text-fg-subtle uppercase">Key technologies</dt>
+                  <dd className="mt-3 flex flex-wrap gap-1.5">
+                    {project.tags.map((t) => (
+                      <span key={t} className="tag">
+                        {t}
+                      </span>
+                    ))}
+                  </dd>
+                </div>
+              </dl>
+            </aside>
           </div>
         </div>
       </header>

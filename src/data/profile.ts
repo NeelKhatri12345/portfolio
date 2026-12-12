@@ -7,58 +7,30 @@ import type { Profile } from './types.ts';
 export const profile: Profile = {
   name: 'Neel Khatri',
   initials: 'NK',
-  title: 'Cloud & DevOps Engineer | AWS | AI/ML',
+  title: 'Cloud & DevOps | AWS | AI/ML',
+  academic: 'Computer Science Engineering – AI & ML',
   tagline:
     'Cloud & DevOps engineering portfolio of Neel Khatri — AWS, CI/CD, containers, infrastructure automation and AI/ML applications.',
   introduction:
-    'I build and deploy cloud-native applications, explore scalable infrastructure, and automate software delivery workflows. I enjoy working at the intersection of cloud computing, DevOps, and AI/ML.',
+    "I'm a Computer Science Engineering student focused on Cloud Computing, DevOps and AI/ML. I build and deploy applications, work with AWS infrastructure, and explore automation and scalable software systems.",
+  about: [
+    "I'm Neel Khatri, a Computer Science Engineering student specializing in AI & ML at Adani University. My primary interests are cloud computing, AWS, DevOps, and building practical AI-powered applications.",
+    'I enjoy working across the development and deployment lifecycle, from building backend services and containerizing applications with Docker to exploring AWS infrastructure and automating workflows.',
+    "Through projects such as CloudNova, WealthWise AI, and CloudNotes, I've explored AWS resource discovery and cost insights, document processing and financial analytics, and cloud-based application deployment. These projects have helped me understand how software applications and cloud infrastructure work together.",
+    "I'm currently expanding my knowledge of Machine Learning, Generative AI, and MLOps while continuing to strengthen my cloud and DevOps skills.",
+  ],
+  // EDIT: e.g. 'Ahmedabad, India'. Hidden while null.
   location: null,
 
-  // EDIT: add your public contact details. Links stay hidden while these are null.
-  email: null,
+  email: 'neelkhatri2006@gmail.com',
   githubUrl: 'https://github.com/NeelKhatri12345',
-  linkedinUrl: null,
+  linkedinUrl: 'https://www.linkedin.com/in/neel-khatri-20b9b2273',
 
   // EDIT: drop your PDF at public/resume/Neel-Khatri-Resume.pdf (or change this path).
   // The Resume buttons appear automatically once the file exists at build time.
   resumePath: '/resume/Neel-Khatri-Resume.pdf',
 
   siteUrl: 'https://neelkhatri.com',
-  openToWork: false,
-
-  hero: {
-    eyebrow: ['Cloud Computing', 'DevOps', 'AI/ML'],
-    headline: ['Building Cloud-Native Systems.', 'Automating Infrastructure.', 'Exploring AI.'],
-    summary:
-      "I'm Neel Khatri, a Computer Science Engineering student focused on Cloud, DevOps and AI/ML. I build applications, work with AWS infrastructure, and explore automation and scalable engineering solutions.",
-  },
-
-  about: {
-    heading: 'A little about me.',
-    paragraphs: [
-      "I'm a Computer Science Engineering student specializing in AI & ML, with a strong interest in cloud infrastructure, DevOps, and building practical software systems.",
-      'My work involves developing applications, deploying services using Docker and AWS, exploring infrastructure automation, and developing AI-powered solutions.',
-      'I enjoy understanding how systems work behind the scenes, solving deployment challenges, and continuously improving my engineering skills.',
-    ],
-    highlights: [
-      {
-        title: 'Cloud Infrastructure',
-        description: 'Designing and working with AWS services — compute, storage, networking and IAM.',
-      },
-      {
-        title: 'Application Deployment',
-        description: 'Packaging services with Docker and running them on AWS.',
-      },
-      {
-        title: 'DevOps Automation',
-        description: 'CI/CD pipelines with GitHub Actions, image builds and security scanning.',
-      },
-      {
-        title: 'AI/ML Applications',
-        description: 'Applying machine learning and document processing inside real applications.',
-      },
-    ],
-  },
 
   contact: {
     heading: "Let's build something meaningful.",

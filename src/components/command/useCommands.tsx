@@ -1,10 +1,11 @@
 import { useMemo, type ReactNode } from 'react';
 import { useNavigate } from 'react-router';
-import { ArrowUpRight, Briefcase, FileDown, FolderGit2, House, LayoutGrid, Mail, MessageSquare, User } from 'lucide-react';
+import { ArrowUpRight, Award, Compass, FileDown, GraduationCap, House, LayoutGrid, Mail, MessageSquare, User, Wrench } from 'lucide-react';
 import { GitHubIcon, LinkedInIcon } from '../icons/BrandIcons';
 import { caseStudies } from '../../data/projects';
 import { profile } from '../../data/profile';
 import { emailHref, resumeUrl } from '../../lib/site';
+import { moreLinks } from '../../lib/navigation';
 import { useSectionNavigation } from '../../hooks/useSectionNavigation';
 
 export interface Command {
@@ -20,6 +21,22 @@ export interface Command {
 
 const iconProps = { size: 16, strokeWidth: 1.6 } as const;
 
+const sectionIcons: Record<string, ReactNode> = {
+  about: <User {...iconProps} />,
+  skills: <Wrench {...iconProps} />,
+  education: <GraduationCap {...iconProps} />,
+  exploring: <Compass {...iconProps} />,
+  contact: <MessageSquare {...iconProps} />,
+};
+
+const sectionKeywords: Record<string, string> = {
+  about: 'bio introduction connect',
+  skills: 'technical tools technologies stack',
+  education: 'university degree cgpa',
+  exploring: 'learning ai ml machine learning',
+  contact: 'email reach hire',
+};
+
 function openExternal(url: string) {
   window.open(url, '_blank', 'noopener,noreferrer');
 }
@@ -32,46 +49,31 @@ export function useCommands(): Command[] {
     const commands: Command[] = [
       { id: 'home', group: 'Navigate', label: 'Home', icon: <House {...iconProps} />, run: () => goToSection('top') },
       {
-        id: 'projects-section',
-        group: 'Navigate',
-        label: 'Featured projects',
-        keywords: 'work portfolio',
-        icon: <FolderGit2 {...iconProps} />,
-        run: () => goToSection('projects'),
-      },
-      {
         id: 'projects-page',
         group: 'Navigate',
-        label: 'All projects',
+        label: 'Projects',
         hint: '/projects',
-        keywords: 'work list filter',
+        keywords: 'work portfolio case studies filter',
         icon: <LayoutGrid {...iconProps} />,
         run: () => navigate('/projects'),
       },
       {
-        id: 'about',
+        id: 'certifications-page',
         group: 'Navigate',
-        label: 'About',
-        keywords: 'skills bio',
-        icon: <User {...iconProps} />,
-        run: () => goToSection('about'),
+        label: 'Certifications',
+        hint: '/certifications',
+        keywords: 'aws credly badges solutions architect cloud practitioner',
+        icon: <Award {...iconProps} />,
+        run: () => navigate('/certifications'),
       },
-      {
-        id: 'experience',
+      ...moreLinks.map<Command>((link) => ({
+        id: link.section,
         group: 'Navigate',
-        label: 'Experience',
-        keywords: 'internship certifications education aws',
-        icon: <Briefcase {...iconProps} />,
-        run: () => goToSection('experience'),
-      },
-      {
-        id: 'contact',
-        group: 'Navigate',
-        label: 'Contact',
-        keywords: 'email reach hire',
-        icon: <MessageSquare {...iconProps} />,
-        run: () => goToSection('contact'),
-      },
+        label: link.label,
+        keywords: sectionKeywords[link.section],
+        icon: sectionIcons[link.section] ?? <User {...iconProps} />,
+        run: () => goToSection(link.section),
+      })),
       ...caseStudies.map<Command>((p) => ({
         id: `case-${p.slug}`,
         group: 'Case studies',
@@ -102,6 +104,8 @@ export function useCommands(): Command[] {
         id: 'linkedin',
         group: 'Links',
         label: 'LinkedIn',
+        hint: url.replace('https://www.', ''),
+        keywords: 'profile connect recruiter',
         icon: <LinkedInIcon size={15} />,
         external: true,
         run: () => openExternal(url),

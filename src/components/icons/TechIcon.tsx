@@ -2,15 +2,13 @@ import type { ComponentType } from 'react';
 import {
   Activity,
   Boxes,
+  Bot,
   Braces,
   BrainCircuit,
   Cloud,
   Database,
-  FileScan,
-  FileText,
   GitBranch,
   HardDrive,
-  KeyRound,
   Layers,
   Network,
   ReceiptText,
@@ -27,7 +25,6 @@ import {
   siFastapi,
   siGithubactions,
   siHtml5,
-  siKubernetes,
   siMysql,
   siOpenjdk,
   siPostgresql,
@@ -36,7 +33,6 @@ import {
   siRedis,
   siTailwindcss,
   siTerraform,
-  siTrivy,
   siTypescript,
 } from 'simple-icons';
 
@@ -61,7 +57,6 @@ const registry: Record<string, SimpleIcon | ComponentType<LucideProps>> = {
   githubactions: siGithubactions,
   cicd: Workflow,
   terraform: siTerraform,
-  kubernetes: siKubernetes,
   python: siPython,
   java: siOpenjdk,
   fastapi: siFastapi,
@@ -74,14 +69,10 @@ const registry: Record<string, SimpleIcon | ComponentType<LucideProps>> = {
   postgresql: siPostgresql,
   mysql: siMysql,
   redis: siRedis,
-  trivy: siTrivy,
-  gitleaks: KeyRound,
   ml: BrainCircuit,
-  docling: FileScan,
-  document: FileText,
-  architecture: Layers,
+  genai: Sparkles,
+  aiapp: Bot,
   mlops: GitBranch,
-  ai: Sparkles,
 };
 
 export function TechIcon({ name, size = 16, className }: { name: string; size?: number; className?: string }) {

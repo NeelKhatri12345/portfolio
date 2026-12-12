@@ -7,9 +7,9 @@ export function Education() {
   if (!education.length) return null;
 
   return (
-    <section id="education" aria-labelledby="education-title" className="scroll-mt-20 pb-24 sm:pb-32">
+    <section id="education" aria-labelledby="education-title" tabIndex={-1} className="border-t border-line py-24 focus:outline-none sm:py-32">
       <div className="container-page">
-        <SectionHeading label="Education" id="education-title" title="Academic background." />
+        <SectionHeading index="02" label="Education" id="education-title" title="Academic background." />
 
         <ol className="grid gap-5 lg:grid-cols-12">
           {education.map((item, i) => {

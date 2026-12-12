@@ -1,9 +1,6 @@
 import type { SkillGroup } from './types';
 
-/**
- * `icon` keys map to the registry in src/components/icons/TechIcon.tsx.
- * Set `learning: true` for technologies you are still building practical experience with.
- */
+/** `icon` keys map to the registry in src/components/icons/TechIcon.tsx. */
 export const skillGroups: SkillGroup[] = [
   {
     title: 'Cloud Computing',
@@ -33,8 +30,8 @@ export const skillGroups: SkillGroup[] = [
   },
   {
     title: 'Infrastructure as Code',
-    description: 'Currently developing practical knowledge.',
-    skills: [{ name: 'Terraform', icon: 'terraform', learning: true }],
+    description: 'Declarative, reproducible cloud infrastructure.',
+    skills: [{ name: 'Terraform', icon: 'terraform' }],
   },
   {
     title: 'Programming',
@@ -70,23 +67,6 @@ export const skillGroups: SkillGroup[] = [
       { name: 'PostgreSQL', icon: 'postgresql' },
       { name: 'MySQL', icon: 'mysql' },
       { name: 'Redis', icon: 'redis' },
-    ],
-  },
-  {
-    title: 'Security',
-    description: 'Scanning in the delivery pipeline.',
-    skills: [
-      { name: 'Trivy', icon: 'trivy' },
-      { name: 'Gitleaks', icon: 'gitleaks' },
-    ],
-  },
-  {
-    title: 'AI/ML',
-    description: 'Machine learning and document intelligence.',
-    skills: [
-      { name: 'Machine Learning', icon: 'ml' },
-      { name: 'Docling', icon: 'docling' },
-      { name: 'Document Processing', icon: 'document' },
     ],
   },
 ];

@@ -25,6 +25,11 @@ export function Footer() {
               Projects
             </Link>
           </li>
+          <li>
+            <Link to="/certifications" className="transition-colors hover:text-fg">
+              Certifications
+            </Link>
+          </li>
           {links.map((link) => (
             <li key={link.id}>
               <a

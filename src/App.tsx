@@ -5,6 +5,7 @@ import Home from './pages/Home';
 
 const Projects = lazy(() => import('./pages/Projects'));
 const ProjectDetail = lazy(() => import('./pages/ProjectDetail'));
+const Certifications = lazy(() => import('./pages/Certifications'));
 const NotFound = lazy(() => import('./pages/NotFound'));
 
 export default function App() {
@@ -15,6 +16,7 @@ export default function App() {
           <Route index element={<Home />} />
           <Route path="projects" element={<Projects />} />
           <Route path="projects/:slug" element={<ProjectDetail />} />
+          <Route path="certifications" element={<Certifications />} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>

@@ -21,21 +21,21 @@ All content lives in `src/data/` — components never contain portfolio text.
 
 | File | What it controls |
 | --- | --- |
-| `profile.ts` | Name, intro, hero copy, about text, **email**, **GitHub**, **LinkedIn**, resume path, `openToWork` |
+| `profile.ts` | Name, title, academic line, about-me paragraphs, structured-data summary, location, **email**, **GitHub**, **LinkedIn**, resume path |
 | `projects.ts` | Every project: descriptions, tags, status, year, repository URL, case-study content and architecture diagrams |
-| `skills.ts` | Skill groups (`learning: true` marks technologies you're still learning) |
-| `experience.ts` | Internship details — fields marked `CONFIRM` are hidden until filled in |
-| `certifications.ts` | AWS certifications; add `verifyUrl` to show the **Verify Credential** button |
+| `skills.ts` | Technical skill groups |
+| `certifications.ts` | AWS certifications shown on `/certifications`; `verifyUrl` (Credly) drives the **Verify Credential** button |
 | `education.ts` | Education entries |
 | `exploring.ts` | "Currently Exploring" topics |
 
 Rules the UI follows:
 
 - Any field that is `null`, an empty string or an empty array is **hidden** — nothing broken or placeholder-like is ever rendered.
-- **Email / LinkedIn:** set `email` and `linkedinUrl` in `profile.ts`. They then appear in the hero, contact section, footer, command palette and structured data automatically.
+- **Email / LinkedIn:** set `email` and `linkedinUrl` in `profile.ts`. They then appear in the profile's Connect list, the Contact section, footer, command palette and structured data automatically.
 - **Resume:** place your PDF at `public/resume/Neel-Khatri-Resume.pdf` (or change `resumePath`). The Resume buttons only appear when that file exists at build time.
 - **Project status / year:** keep them `null` unless verified.
-- **Screenshots:** add real images under `public/projects/` and reference them in a case study's `screenshots` field.
+- **Repository links:** a project's **View on GitHub** buttons appear whenever `repoUrl` is set. The repositories must be public for visitors to open them.
+- **Projects** live only on `/projects`; the homepage is a personal introduction and never lists project cards.
 
 Case-study narratives (challenges, decisions) in `projects.ts` are marked `REVIEW` — adjust the wording so it matches exactly what you implemented.
 
@@ -45,18 +45,16 @@ Case-study narratives (challenges, decisions) in `projects.ts` are marked `REVIE
 src/
   components/
     command/      Command palette (Ctrl/⌘ + K)
-    covers/       Custom SVG cover art for each project
     diagrams/     Data-driven, responsive architecture diagrams
-    hero/         Hero section + pipeline illustration
     icons/        Brand + technology icons
-    projects/     Reusable ProjectCard
-    sections/     Homepage sections (About, Skills, Experience, …)
+    projects/     Reusable, text-focused ProjectCard
+    sections/     Homepage sections (ProfileIntro with About & Connect, Skills, Education, …)
     ui/           Small primitives (Reveal, SectionHeading, Kbd, …)
   data/           ← all portfolio content + types
   hooks/          Active section, scroll state, document metadata, navigation
   layouts/        Root layout (navbar, footer, scroll handling)
   lib/            SEO metadata, navigation config, link helpers
-  pages/          Home, Projects, ProjectDetail, NotFound
+  pages/          Home, Projects, ProjectDetail, Certifications, NotFound
   styles/         Tailwind theme (design tokens) and base styles
 scripts/
   seo-plugin.ts   Build step: per-route HTML heads, sitemap.xml, Person JSON-LD

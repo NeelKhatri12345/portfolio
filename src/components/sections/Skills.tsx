@@ -5,13 +5,14 @@ import { Reveal } from '../ui/Reveal';
 
 export function Skills() {
   return (
-    <section id="skills" aria-labelledby="skills-title" className="scroll-mt-20 pb-24 sm:pb-32">
+    <section id="skills" aria-labelledby="skills-title" tabIndex={-1} className="border-t border-line py-24 focus:outline-none sm:py-32">
       <div className="container-page">
         <SectionHeading
+          index="01"
           label="Technical skills"
           id="skills-title"
           title="Tools I work with."
-          description="Grouped by area. Technologies I'm still building practical experience with are marked as learning."
+          description="Grouped by area — the technologies I use to build, containerize and deploy my projects."
         />
 
         <Reveal className="card overflow-hidden">
@@ -30,11 +31,6 @@ export function Skills() {
                     >
                       <TechIcon name={skill.icon} size={15} className="text-fg-subtle transition-colors group-hover/skill:text-accent-soft" />
                       {skill.name}
-                      {skill.learning && (
-                        <span className="ml-0.5 rounded-[3px] border border-accent/30 bg-accent-faint px-1.5 py-px font-mono text-[10px] tracking-wide text-accent-soft uppercase">
-                          Learning
-                        </span>
-                      )}
                     </li>
                   ))}
                 </ul>

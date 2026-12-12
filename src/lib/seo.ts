@@ -13,7 +13,7 @@ export const homeMeta: RouteMeta = {
   path: '/',
   title: homeTitle,
   description:
-    'Neel Khatri builds and deploys cloud-native applications, works with AWS infrastructure and automates software delivery. Projects, case studies, AWS certifications and experience.',
+    'Neel Khatri is a Computer Science Engineering (AI & ML) student and AWS Certified Solutions Architect – Associate, interested in Cloud Computing, DevOps and AI/ML.',
 };
 
 export const projectsMeta: RouteMeta = {
@@ -21,6 +21,13 @@ export const projectsMeta: RouteMeta = {
   title: `Projects — ${profile.name}`,
   description:
     'Cloud, DevOps, AI/ML and full-stack projects by Neel Khatri, including CloudNova, WealthWise AI, CloudNotes and CI/CD engineering labs.',
+};
+
+export const certificationsMeta: RouteMeta = {
+  path: '/certifications',
+  title: `AWS Certifications | ${profile.name}`,
+  description:
+    'AWS Certified Solutions Architect – Associate and AWS Certified Cloud Practitioner certifications earned by Neel Khatri.',
 };
 
 export const notFoundMeta: RouteMeta = {
@@ -44,6 +51,7 @@ export function allRouteMeta(): RouteMeta[] {
   return [
     homeMeta,
     projectsMeta,
+    certificationsMeta,
     ...caseStudies.map((p) => projectMeta(p.slug)).filter((m): m is RouteMeta => Boolean(m)),
   ];
 }

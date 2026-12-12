@@ -1,51 +1,112 @@
-import { useEffect, useState, type MouseEvent } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router';
-import { FileDown, Menu, Search, X } from 'lucide-react';
+import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent } from 'react';
+import { Link, useLocation } from 'react-router';
+import { ChevronDown, FileDown, Menu, Search, X } from 'lucide-react';
 import { Monogram } from './icons/BrandIcons';
 import { Kbd } from './ui/Kbd';
 import { isMac, useCommandPalette } from './command/CommandPaletteContext';
-import { navItems, observedSections, type NavItem } from '../lib/navigation';
+import { moreLinks, observedSections, type SectionLink } from '../lib/navigation';
 import { profile } from '../data/profile';
 import { resumeUrl } from '../lib/site';
 import { useScrolled } from '../hooks/useScrolled';
 import { useActiveSection } from '../hooks/useActiveSection';
 import { useSectionNavigation } from '../hooks/useSectionNavigation';
 
+function ActiveBar({ active }: { active: boolean }) {
+  return (
+    <span
+      aria-hidden="true"
+      className={`absolute inset-x-3 -bottom-[13px] h-px bg-accent transition-opacity duration-300 ${active ? 'opacity-100' : 'opacity-0'}`}
+    />
+  );
+}
+
+const linkClass = (active: boolean) =>
+  `relative flex items-center gap-1 rounded-[var(--radius-sm)] px-3 py-2 text-[13.5px] transition-colors ${
+    active ? 'text-fg' : 'text-fg-muted hover:text-fg'
+  }`;
+
 export function Navbar() {
   const location = useLocation();
-  const navigate = useNavigate();
   const isHome = location.pathname === '/';
+  const onProjects = location.pathname.startsWith('/projects');
+  const onCertifications = location.pathname.startsWith('/certifications');
   const scrolled = useScrolled();
   const activeSection = useActiveSection(observedSections, isHome);
   const goToSection = useSectionNavigation();
   const { setOpen: setPaletteOpen } = useCommandPalette();
   const [menuOpen, setMenuOpen] = useState(false);
-
-  useEffect(() => setMenuOpen(false), [location.pathname, location.hash]);
+  const [moreOpen, setMoreOpen] = useState(false);
+  const moreRef = useRef<HTMLDivElement>(null);
+  const moreButtonRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
-    if (!menuOpen) return;
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && setMenuOpen(false);
+    setMenuOpen(false);
+    setMoreOpen(false);
+  }, [location.pathname, location.hash]);
+
+  useEffect(() => {
+    if (!menuOpen && !moreOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      if (moreOpen) moreButtonRef.current?.focus();
+      setMenuOpen(false);
+      setMoreOpen(false);
+    };
+    const onPointer = (e: PointerEvent) => {
+      if (moreOpen && !moreRef.current?.contains(e.target as Node)) setMoreOpen(false);
+    };
     window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [menuOpen]);
+    window.addEventListener('pointerdown', onPointer);
+    return () => {
+      window.removeEventListener('keydown', onKey);
+      window.removeEventListener('pointerdown', onPointer);
+    };
+  }, [menuOpen, moreOpen]);
 
-  const isActive = (item: NavItem) => {
-    if (isHome) return (activeSection ?? 'top') === item.section;
-    return item.section === 'projects' && location.pathname.startsWith('/projects');
+  const current = isHome ? (activeSection ?? 'top') : null;
+  const homeActive = current === 'top';
+  const moreActive = Boolean(current && moreLinks.some((l) => l.section === current));
+
+  const onHomeClick = (e: MouseEvent<HTMLAnchorElement>) => {
+    setMenuOpen(false);
+    if (isHome && !e.metaKey && !e.ctrlKey && !e.shiftKey && e.button === 0) {
+      e.preventDefault();
+      goToSection('top');
+    }
   };
 
-  const hrefFor = (item: NavItem) => {
-    if (!isHome && item.route) return item.route;
-    return item.section === 'top' ? '/' : `/#${item.section}`;
-  };
-
-  const onNavClick = (e: MouseEvent<HTMLAnchorElement>, item: NavItem) => {
+  const onSectionClick = (e: MouseEvent<HTMLAnchorElement>, link: SectionLink) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
     e.preventDefault();
     setMenuOpen(false);
-    if (!isHome && item.route) navigate(item.route);
-    else goToSection(item.section);
+    setMoreOpen(false);
+    goToSection(link.section);
+  };
+
+  const focusMoreItem = (index: number) => {
+    const items = moreRef.current?.querySelectorAll<HTMLAnchorElement>('[data-more-item]');
+    if (!items?.length) return;
+    items[(index + items.length) % items.length].focus();
+  };
+
+  const onMoreButtonKeyDown = (e: ReactKeyboardEvent<HTMLButtonElement>) => {
+    if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+      e.preventDefault();
+      setMoreOpen(true);
+      const last = e.key === 'ArrowUp';
+      requestAnimationFrame(() => focusMoreItem(last ? -1 : 0));
+    }
+  };
+
+  const onMoreListKeyDown = (e: ReactKeyboardEvent<HTMLUListElement>) => {
+    const items = Array.from(moreRef.current?.querySelectorAll<HTMLAnchorElement>('[data-more-item]') ?? []);
+    const index = items.indexOf(document.activeElement as HTMLAnchorElement);
+    if (e.key === 'ArrowDown') focusMoreItem(index + 1);
+    else if (e.key === 'ArrowUp') focusMoreItem(index - 1);
+    else if (e.key === 'Home') focusMoreItem(0);
+    else if (e.key === 'End') focusMoreItem(-1);
+    else return;
+    e.preventDefault();
   };
 
   const solid = scrolled || menuOpen;
@@ -57,46 +118,87 @@ export function Navbar() {
       }`}
     >
       <nav aria-label="Primary" className="container-page flex h-16 items-center justify-between gap-6">
-        <Link
-          to="/"
-          onClick={(e) => {
-            if (isHome) {
-              e.preventDefault();
-              goToSection('top');
-            }
-          }}
-          className="group flex items-center gap-3 rounded-md"
-          aria-label={`${profile.name} — home`}
-        >
+        <Link to="/" onClick={onHomeClick} className="group flex items-center gap-3 rounded-md" aria-label={`${profile.name} — home`}>
           <Monogram size={30} className="transition-transform duration-300 group-hover:scale-[1.04]" />
           <span className="text-[15px] font-semibold tracking-[-0.01em] text-fg">{profile.name}</span>
         </Link>
 
         <div className="hidden items-center gap-1 md:flex">
           <ul className="flex items-center gap-0.5">
-            {navItems.map((item) => {
-              const active = isActive(item);
-              return (
-                <li key={item.label}>
-                  <a
-                    href={hrefFor(item)}
-                    onClick={(e) => onNavClick(e, item)}
-                    aria-current={active ? (isHome ? 'location' : 'page') : undefined}
-                    className={`relative rounded-[var(--radius-sm)] px-3 py-2 text-[13.5px] transition-colors ${
-                      active ? 'text-fg' : 'text-fg-muted hover:text-fg'
-                    }`}
+            <li>
+              <Link to="/" onClick={onHomeClick} aria-current={homeActive ? 'page' : undefined} className={linkClass(homeActive)}>
+                Home
+                <ActiveBar active={homeActive} />
+              </Link>
+            </li>
+            <li>
+              <Link to="/projects" aria-current={onProjects ? 'page' : undefined} className={linkClass(onProjects)}>
+                Projects
+                <ActiveBar active={onProjects} />
+              </Link>
+            </li>
+            <li>
+              <Link to="/certifications" aria-current={onCertifications ? 'page' : undefined} className={linkClass(onCertifications)}>
+                Certifications
+                <ActiveBar active={onCertifications} />
+              </Link>
+            </li>
+            <li>
+              <div
+                ref={moreRef}
+                className="relative"
+                onBlur={(e) => {
+                  if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setMoreOpen(false);
+                }}
+              >
+                <button
+                  ref={moreButtonRef}
+                  type="button"
+                  aria-expanded={moreOpen}
+                  aria-controls="more-menu"
+                  onClick={() => setMoreOpen((v) => !v)}
+                  onKeyDown={onMoreButtonKeyDown}
+                  className={linkClass(moreActive || moreOpen)}
+                >
+                  More
+                  <ChevronDown
+                    size={14}
+                    strokeWidth={1.8}
+                    className={`transition-transform duration-200 ${moreOpen ? 'rotate-180' : ''}`}
+                    aria-hidden="true"
+                  />
+                  <ActiveBar active={moreActive} />
+                </button>
+
+                {moreOpen && (
+                  <ul
+                    id="more-menu"
+                    onKeyDown={onMoreListKeyDown}
+                    className="absolute top-full right-0 mt-3 w-56 overflow-hidden rounded-[var(--radius-md)] border border-line-strong bg-ink-900/95 p-1.5 shadow-[0_24px_60px_-20px_rgb(0_0_0/0.9)] backdrop-blur-xl animate-fade-up [animation-duration:0.25s]"
                   >
-                    {item.label}
-                    <span
-                      aria-hidden="true"
-                      className={`absolute inset-x-3 -bottom-[13px] h-px bg-accent transition-opacity duration-300 ${
-                        active ? 'opacity-100' : 'opacity-0'
-                      }`}
-                    />
-                  </a>
-                </li>
-              );
-            })}
+                    {moreLinks.map((link) => {
+                      const active = current === link.section;
+                      return (
+                        <li key={link.section}>
+                          <a
+                            data-more-item
+                            href={`/#${link.section}`}
+                            onClick={(e) => onSectionClick(e, link)}
+                            aria-current={active ? 'location' : undefined}
+                            className={`flex items-center justify-between rounded-[var(--radius-sm)] px-3 py-2 text-[13.5px] transition-colors hover:bg-white/[0.05] hover:text-fg focus-visible:bg-white/[0.05] focus-visible:text-fg focus-visible:outline-none ${
+                              active ? 'text-fg' : 'text-fg-muted'
+                            }`}
+                          >
+                            {link.label}
+                            {active && <span className="size-1.5 rounded-full bg-accent" aria-hidden="true" />}
+                          </a>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                )}
+              </div>
+            </li>
           </ul>
 
           <span className="mx-2 h-5 w-px bg-line" aria-hidden="true" />
@@ -154,34 +256,70 @@ export function Navbar() {
         />
       )}
       {menuOpen && (
-        <div id="mobile-menu" className="border-t border-line md:hidden">
-          <ul className="container-page flex flex-col py-3">
-            {navItems.map((item, i) => {
-              const active = isActive(item);
-              return (
-                <li key={item.label} className="animate-fade-up" style={{ animationDelay: `${i * 30}ms` }}>
-                  <a
-                    href={hrefFor(item)}
-                    onClick={(e) => onNavClick(e, item)}
-                    aria-current={active ? 'page' : undefined}
-                    className={`flex items-center justify-between border-b border-line py-3.5 text-[17px] ${
-                      active ? 'text-fg' : 'text-fg-muted'
-                    }`}
-                  >
-                    {item.label}
-                    {active && <span className="size-1.5 rounded-full bg-accent" aria-hidden="true" />}
-                  </a>
-                </li>
-              );
-            })}
-            {resumeUrl && (
-              <li className="pt-4">
-                <a href={resumeUrl} target="_blank" rel="noopener" className="btn btn-secondary w-full">
-                  <FileDown size={15} aria-hidden="true" /> Resume
-                </a>
+        <div id="mobile-menu" className="max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-line md:hidden">
+          <div className="container-page py-3">
+            <ul className="flex flex-col">
+              <li className="animate-fade-up">
+                <Link
+                  to="/"
+                  onClick={onHomeClick}
+                  aria-current={homeActive ? 'page' : undefined}
+                  className={`flex items-center justify-between border-b border-line py-3.5 text-[17px] ${homeActive ? 'text-fg' : 'text-fg-muted'}`}
+                >
+                  Home
+                  {homeActive && <span className="size-1.5 rounded-full bg-accent" aria-hidden="true" />}
+                </Link>
               </li>
+              <li className="animate-fade-up [animation-delay:30ms]">
+                <Link
+                  to="/projects"
+                  aria-current={onProjects ? 'page' : undefined}
+                  className={`flex items-center justify-between border-b border-line py-3.5 text-[17px] ${onProjects ? 'text-fg' : 'text-fg-muted'}`}
+                >
+                  Projects
+                  {onProjects && <span className="size-1.5 rounded-full bg-accent" aria-hidden="true" />}
+                </Link>
+              </li>
+              <li className="animate-fade-up [animation-delay:45ms]">
+                <Link
+                  to="/certifications"
+                  aria-current={onCertifications ? 'page' : undefined}
+                  className={`flex items-center justify-between border-b border-line py-3.5 text-[17px] ${onCertifications ? 'text-fg' : 'text-fg-muted'}`}
+                >
+                  Certifications
+                  {onCertifications && <span className="size-1.5 rounded-full bg-accent" aria-hidden="true" />}
+                </Link>
+              </li>
+            </ul>
+
+            <p className="eyebrow mt-6 mb-1 animate-fade-up [animation-delay:60ms]" id="mobile-more-label">
+              More
+            </p>
+            <ul aria-labelledby="mobile-more-label" className="grid grid-cols-2 gap-x-6">
+              {moreLinks.map((link, i) => {
+                const active = current === link.section;
+                return (
+                  <li key={link.section} className="animate-fade-up" style={{ animationDelay: `${90 + i * 25}ms` }}>
+                    <a
+                      href={`/#${link.section}`}
+                      onClick={(e) => onSectionClick(e, link)}
+                      aria-current={active ? 'location' : undefined}
+                      className={`flex items-center justify-between border-b border-line py-3 text-[15px] ${active ? 'text-fg' : 'text-fg-muted'}`}
+                    >
+                      {link.label}
+                      {active && <span className="size-1.5 rounded-full bg-accent" aria-hidden="true" />}
+                    </a>
+                  </li>
+                );
+              })}
+            </ul>
+
+            {resumeUrl && (
+              <a href={resumeUrl} target="_blank" rel="noopener" className="btn btn-secondary mt-5 w-full">
+                <FileDown size={15} aria-hidden="true" /> Resume
+              </a>
             )}
-          </ul>
+          </div>
         </div>
       )}
     </header>

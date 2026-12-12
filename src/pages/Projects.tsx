@@ -14,27 +14,18 @@ const filters: { id: Filter; label: string }[] = [
   ...(Object.keys(categoryLabels) as ProjectCategory[]).map((id) => ({ id, label: categoryLabels[id] })),
 ];
 
-const groups: { id: string; title: string; description: string; kinds: Project['kind'][]; variant: 'standard' | 'feature' | 'compact' }[] = [
+const groups: { id: string; title: string; description: string; kind: Project['kind'] }[] = [
   {
     id: 'featured',
     title: 'Featured projects',
     description: 'In-depth builds with full case studies.',
-    kinds: ['featured'],
-    variant: 'standard',
+    kind: 'featured',
   },
   {
     id: 'labs',
     title: 'DevOps & cloud engineering',
     description: 'Pipeline, container and deployment practice.',
-    kinds: ['lab'],
-    variant: 'feature',
-  },
-  {
-    id: 'more',
-    title: 'Personal projects & experiments',
-    description: 'Smaller builds, ML experiments and learning projects from my GitHub.',
-    kinds: ['personal', 'experiment'],
-    variant: 'compact',
+    kind: 'lab',
   },
 ];
 
@@ -71,10 +62,10 @@ export default function Projects() {
             Projects
           </p>
           <h1 className="mt-5 max-w-3xl text-[clamp(2.4rem,1.6rem+3vw,3.75rem)] leading-[1.03] font-semibold tracking-[-0.045em] text-fg animate-fade-up [animation-delay:80ms]">
-            Things I've built, deployed and explored.
+            Things I've built and deployed.
           </h1>
           <p className="mt-5 max-w-2xl text-[16px] leading-relaxed text-fg-muted animate-fade-up [animation-delay:160ms]">
-            Cloud platforms, AI-powered applications, deployment pipelines and the smaller experiments that taught me along the way.
+            Cloud platforms, AI-powered applications and deployment pipelines — each with a write-up of how it works and why it was built that way.
           </p>
 
           <div role="group" aria-label="Filter projects by category" className="mt-10 flex flex-wrap gap-2 animate-fade-up [animation-delay:240ms]">
@@ -103,8 +94,10 @@ export default function Projects() {
         {visible.length === 0 && <p className="py-20 text-center text-fg-subtle">No projects in this category yet.</p>}
 
         {groups.map((group) => {
-          const items = visible.filter((p) => group.kinds.includes(p.kind));
+          const items = visible.filter((p) => p.kind === group.kind);
           if (!items.length) return null;
+          // With an odd number of cards the first one spans the full row, so no grid cell is left empty.
+          const spanFirst = items.length % 2 === 1;
           return (
             <section key={group.id} aria-labelledby={`group-${group.id}`} className="mb-20 last:mb-0">
               <div className="mb-8 flex flex-col gap-1 border-b border-line pb-5 sm:flex-row sm:items-end sm:justify-between">
@@ -113,16 +106,15 @@ export default function Projects() {
                 </h2>
                 <p className="text-[14px] text-fg-subtle">{group.description}</p>
               </div>
-              <div
-                className={`grid gap-5 ${
-                  group.variant === 'compact' ? 'sm:grid-cols-2 lg:grid-cols-3' : group.variant === 'standard' ? 'md:grid-cols-2 lg:grid-cols-3' : ''
-                }`}
-              >
-                {items.map((p, i) => (
-                  <Reveal key={`${filter}-${p.slug}`} delay={(i % 3) * 70} className="flex">
-                    <ProjectCard project={p} variant={group.variant} />
-                  </Reveal>
-                ))}
+              <div className="grid gap-5 md:grid-cols-2">
+                {items.map((p, i) => {
+                  const feature = spanFirst && i === 0;
+                  return (
+                    <Reveal key={`${filter}-${p.slug}`} delay={(i % 2) * 70} className={`flex ${feature ? 'md:col-span-2' : ''}`}>
+                      <ProjectCard project={p} variant={feature ? 'feature' : 'standard'} />
+                    </Reveal>
+                  );
+                })}
               </div>
             </section>
           );

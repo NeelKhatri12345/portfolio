@@ -6,10 +6,16 @@
 export interface Profile {
   name: string;
   initials: string;
+  /** Professional identity shown under the name. */
   title: string;
+  /** Academic identity shown under the title. */
+  academic: string;
   /** Short one-line positioning used in meta descriptions. */
   tagline: string;
+  /** One- or two-sentence summary, used in structured data (Person JSON-LD). */
   introduction: string;
+  /** "About me" paragraphs shown in the homepage profile section. Keep each one short. */
+  about: string[];
   location: string | null;
   email: string | null;
   githubUrl: string | null;
@@ -20,18 +26,6 @@ export interface Profile {
    */
   resumePath: string | null;
   siteUrl: string;
-  /** Shows an "Open to work" indicator in the hero when true. */
-  openToWork: boolean;
-  hero: {
-    eyebrow: string[];
-    headline: string[];
-    summary: string;
-  };
-  about: {
-    heading: string;
-    paragraphs: string[];
-    highlights: { title: string; description: string }[];
-  };
   contact: {
     heading: string;
     text: string;
@@ -40,9 +34,7 @@ export interface Profile {
 
 export type ProjectCategory = 'cloud-devops' | 'ai-ml' | 'full-stack';
 
-export type ProjectKind = 'featured' | 'lab' | 'personal' | 'experiment';
-
-export type CoverKey = 'cloudnova' | 'wealthwise' | 'cloudnotes' | 'cicd' | 'generic';
+export type ProjectKind = 'featured' | 'lab';
 
 export interface TextBlock {
   title: string;
@@ -75,13 +67,6 @@ export interface ArchitectureDiagramData {
   foundation?: { label: string; nodes: DiagramNode[] };
 }
 
-export interface ProjectScreenshot {
-  src: string;
-  alt: string;
-  width: number;
-  height: number;
-}
-
 export interface Project {
   slug: string;
   title: string;
@@ -96,13 +81,10 @@ export interface Project {
   year: number | null;
   repoUrl: string | null;
   liveUrl: string | null;
-  cover: CoverKey;
   /** Short list of the most representative technologies for cards. */
   tags: string[];
   /** Extra one-line points shown on cards that have no case study. */
   highlights?: string[];
-  /** Optional note displayed on the card (e.g. "Team project"). */
-  note?: string;
   caseStudy?: CaseStudy;
 }
 
@@ -118,29 +100,12 @@ export interface CaseStudy {
   diagram: ArchitectureDiagramData;
   /** Clarifies scope honestly — things that are intentionally not claimed. */
   scopeNote?: string;
-  screenshots?: ProjectScreenshot[];
 }
 
 export interface SkillGroup {
   title: string;
   description: string;
-  skills: { name: string; icon: string; learning?: boolean }[];
-}
-
-export interface ExperienceItem {
-  company: string;
-  type: string;
-  /** CONFIRM: exact role title. Hidden when null. */
-  role: string | null;
-  /** Display string exactly as provided. */
-  period: string;
-  /** CONFIRM: year of the internship. Hidden when null. */
-  year: number | null;
-  location: string | null;
-  /** CONFIRM: responsibilities. Hidden when empty. */
-  responsibilities: string[];
-  technologies: string[];
-  url: string | null;
+  skills: { name: string; icon: string }[];
 }
 
 export interface Certification {
@@ -151,8 +116,7 @@ export interface Certification {
   /** Date strings are displayed exactly as written in the certification records. */
   issued: string;
   expires: string | null;
-  credentialId: string;
-  /** Verification URL (e.g. Credly). The "Verify Credential" link is hidden when null. */
+  /** Public verification URL (e.g. Credly). The "Verify Credential" button is hidden when null. */
   verifyUrl: string | null;
   badge: { src: string; alt: string };
   featured: boolean;

@@ -16,7 +16,7 @@ export function Contact() {
   const links = getContactLinks();
 
   return (
-    <section id="contact" aria-labelledby="contact-title" tabIndex={-1} className="relative isolate scroll-mt-20 overflow-hidden border-t border-line py-28 focus:outline-none sm:py-36">
+    <section id="contact" aria-labelledby="contact-title" tabIndex={-1} className="relative isolate overflow-hidden border-t border-line py-28 focus:outline-none sm:py-36">
       <div aria-hidden="true" className="absolute inset-0 -z-10">
         <div className="bg-grid absolute inset-0 [mask-image:radial-gradient(ellipse_60%_60%_at_50%_100%,#000_30%,transparent_100%)]" />
         <div className="absolute -bottom-48 left-1/2 h-[480px] w-[820px] -translate-x-1/2 rounded-full bg-[radial-gradient(closest-side,rgb(79_140_255/0.14),transparent)]" />
@@ -25,7 +25,7 @@ export function Contact() {
       <div className="container-page">
         <Reveal className="mx-auto max-w-3xl text-center">
           <p className="eyebrow flex items-center justify-center gap-3">
-            <span className="text-accent">05</span>
+            <span className="text-accent">04</span>
             <span className="h-px w-6 bg-line-strong" aria-hidden="true" />
             Contact
           </p>
@@ -37,7 +37,11 @@ export function Contact() {
 
         {links.length > 0 && (
           <Reveal delay={100}>
-            <ul className={`mx-auto mt-14 grid max-w-3xl gap-3 ${links.length > 1 ? 'sm:grid-cols-2' : 'max-w-sm'}`}>
+            <ul
+              className={`mx-auto mt-14 grid gap-3 ${
+                links.length === 1 ? 'max-w-sm' : links.length === 3 ? 'max-w-4xl md:grid-cols-3' : 'max-w-3xl sm:grid-cols-2'
+              }`}
+            >
               {links.map((link) => (
                 <li key={link.id}>
                   <a

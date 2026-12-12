@@ -28,9 +28,9 @@ export const projects: Project[] = [
     categories: ['cloud-devops'],
     status: null,
     year: null,
-    repoUrl: null, // EDIT: add the repository URL once public
+    // Visitors get a GitHub 404 while this repository is private.
+    repoUrl: 'https://github.com/NeelKhatri12345/CloudNova',
     liveUrl: null,
-    cover: 'cloudnova',
     tags: ['Python', 'FastAPI', 'AWS', 'Boto3', 'PostgreSQL', 'IAM', 'Cost Explorer', 'CloudWatch'],
     caseStudy: {
       overview:
@@ -190,7 +190,6 @@ export const projects: Project[] = [
     year: 2026, // Verified from the repository creation date.
     repoUrl: 'https://github.com/NeelKhatri12345/WealthWise-AI',
     liveUrl: null,
-    cover: 'wealthwise',
     tags: ['FastAPI', 'React', 'TypeScript', 'PostgreSQL', 'Redis', 'Docling', 'Docker', 'MinIO'],
     caseStudy: {
       overview:
@@ -323,9 +322,9 @@ export const projects: Project[] = [
     categories: ['cloud-devops', 'full-stack'],
     status: null,
     year: null,
-    repoUrl: null, // EDIT: add the repository URL once public
+    // Visitors get a GitHub 404 while this repository is private.
+    repoUrl: 'https://github.com/NeelKhatri12345/CloudNotes',
     liveUrl: null,
-    cover: 'cloudnotes',
     tags: ['Docker', 'Docker Compose', 'AWS EC2', 'MinIO', 'JWT'],
     caseStudy: {
       overview:
@@ -432,7 +431,6 @@ export const projects: Project[] = [
     year: null,
     repoUrl: null, // EDIT: add a repository URL if you want to link a lab
     liveUrl: null,
-    cover: 'cicd',
     tags: ['GitHub Actions', 'Docker', 'Trivy', 'Gitleaks', 'AWS', 'Terraform'],
     highlights: [
       'GitHub Actions workflows for build, scan and deploy stages.',
@@ -442,72 +440,6 @@ export const projects: Project[] = [
       'AWS deployment workflows.',
       'Infrastructure automation practice.',
     ],
-  },
-
-  // Personal projects & experiments — sourced from public GitHub repositories.
-  {
-    slug: 'energysmart',
-    title: 'EnergySmart',
-    shortTitle: 'EnergySmart',
-    tagline: 'Energy consumption monitoring web application',
-    description:
-      'A full-stack energy consumption monitoring application with JWT authentication, appliance-level usage tracking, usage charts and AI-assisted electricity bill analysis.',
-    kind: 'personal',
-    categories: ['full-stack'],
-    status: null,
-    year: 2026,
-    repoUrl: 'https://github.com/NeelKhatri12345/energysmart',
-    liveUrl: null,
-    cover: 'generic',
-    tags: ['Django REST Framework', 'PostgreSQL (AWS RDS)', 'MongoDB Atlas', 'JWT', 'Gemini API', 'JavaScript'],
-  },
-  {
-    slug: 'deepfake-detection',
-    title: 'Deepfake Detection Using Deep Learning',
-    shortTitle: 'Deepfake Detection',
-    tagline: 'Detecting AI-generated face images',
-    description:
-      'A deep learning project that detects AI-generated face images using MobileNetV2 transfer learning, with a Streamlit interface for running predictions.',
-    kind: 'experiment',
-    categories: ['ai-ml'],
-    status: null,
-    year: 2026,
-    repoUrl: 'https://github.com/NeelKhatri12345/DL-Project',
-    liveUrl: null,
-    cover: 'generic',
-    tags: ['TensorFlow', 'MobileNetV2', 'Transfer Learning', 'Streamlit'],
-    note: 'Team project',
-  },
-  {
-    slug: 'sms-spam-detector',
-    title: 'SMS Spam Detector',
-    shortTitle: 'SMS Spam Detector',
-    tagline: 'Text classification with machine learning',
-    description:
-      'A Python machine learning app that classifies SMS messages as spam or legitimate using a trained text vectorizer and classification model.',
-    kind: 'experiment',
-    categories: ['ai-ml'],
-    status: null,
-    year: 2025,
-    repoUrl: 'https://github.com/NeelKhatri12345/sms-spam-detector',
-    liveUrl: null,
-    cover: 'generic',
-    tags: ['Python', 'Machine Learning', 'Text Classification'],
-  },
-  {
-    slug: 'leetcode',
-    title: 'LeetCode Solutions',
-    shortTitle: 'LeetCode',
-    tagline: 'Data structures & algorithms practice',
-    description: 'Problem-solving practice in Java covering data structures and algorithms.',
-    kind: 'experiment',
-    categories: [],
-    status: null,
-    year: 2025,
-    repoUrl: 'https://github.com/NeelKhatri12345/Leetcode',
-    liveUrl: null,
-    cover: 'generic',
-    tags: ['Java', 'Algorithms', 'Data Structures'],
   },
 ];
 

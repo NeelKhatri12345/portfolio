@@ -13,7 +13,7 @@ export const education: EducationItem[] = [
   {
     level: 'Higher Secondary',
     institution: 'Shreyas Foundation',
-    qualification: 'Higher Secondary Certificate (Class 12)',
+    qualification: 'Higher Secondary Education – Class 12',
     specialization: 'Science (PCM – Physics, Chemistry and Mathematics)',
     score: { label: 'Percentage', value: '71%' },
     period: null,
