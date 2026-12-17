@@ -2,7 +2,7 @@ import type { ReactNode } from 'react';
 import { Link } from 'react-router';
 import { ArrowRight, ArrowUpRight, Check } from 'lucide-react';
 import type { Project } from '../../data/types';
-import { categoryLabels } from '../../data/projects';
+import { categoryLabels, projectRepos } from '../../data/projects';
 import { GitHubIcon } from '../icons/BrandIcons';
 
 type Variant = 'feature' | 'standard';
@@ -43,7 +43,8 @@ function Tags({ tags }: { tags: string[] }) {
 
 function Actions({ project }: { project: Project }) {
   const caseStudyUrl = project.caseStudy ? `/projects/${project.slug}` : null;
-  if (!caseStudyUrl && !project.repoUrl) return null;
+  const repos = projectRepos(project);
+  if (!caseStudyUrl && !repos.length) return null;
   return (
     <div className="relative z-10 flex flex-wrap items-center gap-2">
       {caseStudyUrl && (
@@ -52,18 +53,23 @@ function Actions({ project }: { project: Project }) {
           <ArrowRight size={14} className="transition-transform duration-300 group-hover/btn:translate-x-0.5" aria-hidden="true" />
         </Link>
       )}
-      {project.repoUrl && (
-        <a
-          href={project.repoUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="btn btn-sm border border-transparent text-fg-muted hover:border-line hover:bg-white/[0.04] hover:text-fg"
-          aria-label={`View ${project.shortTitle} on GitHub (opens in a new tab)`}
-        >
-          <GitHubIcon size={14} />
-          View on GitHub
-          <ArrowUpRight size={13} aria-hidden="true" />
-        </a>
+      {repos.length > 0 && (
+        <div className="flex flex-wrap items-center gap-1">
+          {repos.map((repo) => (
+            <a
+              key={repo.url}
+              href={repo.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-sm border border-transparent text-fg-muted hover:border-line hover:bg-white/[0.04] hover:text-fg"
+              aria-label={`${repo.label ? `${project.shortTitle} ${repo.label.toLowerCase()}` : `View ${project.shortTitle}`} on GitHub (opens in a new tab)`}
+            >
+              <GitHubIcon size={14} />
+              {repo.label ?? 'View on GitHub'}
+              <ArrowUpRight size={13} aria-hidden="true" />
+            </a>
+          ))}
+        </div>
       )}
     </div>
   );

@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { Link, useParams } from 'react-router';
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Info } from 'lucide-react';
-import { caseStudies, categoryLabels, getProject } from '../data/projects';
+import { caseStudies, categoryLabels, getProject, projectRepos } from '../data/projects';
 import type { CaseStudy, Project } from '../data/types';
 import { projectMeta } from '../lib/seo';
 import { useDocumentMeta } from '../hooks/useDocumentMeta';
@@ -22,12 +22,13 @@ function tocFor(project: Project, cs: CaseStudy): TocItem[] {
     { id: 'problem', label: 'Problem' },
     { id: 'built', label: 'What I built' },
     { id: 'architecture', label: 'Architecture' },
+    ...(cs.sections ?? []).map((s) => ({ id: s.id, label: s.title })),
     { id: 'stack', label: 'Technology stack' },
     cs.features.length ? { id: 'features', label: 'Key features' } : null,
     cs.challenges.length ? { id: 'challenges', label: 'Engineering challenges' } : null,
     cs.decisions.length ? { id: 'decisions', label: 'Technical decisions' } : null,
     cs.deployment.length ? { id: 'deployment', label: 'Deployment' } : null,
-    project.repoUrl ? { id: 'source', label: 'Source code' } : null,
+    projectRepos(project).length ? { id: 'source', label: 'Source code' } : null,
   ].filter((x): x is TocItem => Boolean(x));
 }
 
@@ -61,6 +62,22 @@ function BlockGrid({ items }: { items: { title: string; description: string }[] 
   );
 }
 
+function StepList({ items }: { items: { title: string; description: string }[] }) {
+  return (
+    <ol className="space-y-3">
+      {items.map((item, i) => (
+        <li key={item.title} className="card flex gap-5 p-5 sm:p-6">
+          <span className="font-mono text-[12px] text-fg-faint">{String(i + 1).padStart(2, '0')}</span>
+          <div>
+            <h3 className="text-[15.5px] font-semibold text-fg">{item.title}</h3>
+            <p className="mt-2 text-[14.5px] leading-relaxed text-fg-muted">{item.description}</p>
+          </div>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
 export default function ProjectDetail() {
   const { slug } = useParams();
   const project = getProject(slug);
@@ -78,6 +95,7 @@ function CaseStudyView({ project, cs }: { project: Project; cs: CaseStudy }) {
   const prev = caseStudies[(idx - 1 + caseStudies.length) % caseStudies.length];
   const next = caseStudies[(idx + 1) % caseStudies.length];
   const metaItems = [project.categories.map((c) => categoryLabels[c]).join(' · '), project.year, project.status].filter(Boolean);
+  const repos = projectRepos(project);
   let n = 0;
 
   return (
@@ -118,13 +136,20 @@ function CaseStudyView({ project, cs }: { project: Project; cs: CaseStudy }) {
               <p className="mt-3 text-[18px] tracking-[-0.01em] text-fg-muted sm:text-[20px]">{project.tagline}</p>
               <p className="mt-6 max-w-2xl text-[15.5px] leading-[1.75] text-fg-muted">{project.description}</p>
               <div className="mt-8 flex flex-wrap gap-3">
-                {project.repoUrl && (
-                  <a href={project.repoUrl} target="_blank" rel="noopener noreferrer" className="btn btn-primary">
+                {repos.map((repo, i) => (
+                  <a
+                    key={repo.url}
+                    href={repo.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`btn ${i === 0 ? 'btn-primary' : 'btn-secondary'}`}
+                    aria-label={`${repo.label ?? 'View on GitHub'} — GitHub (opens in a new tab)`}
+                  >
                     <GitHubIcon size={16} />
-                    View on GitHub
+                    {repo.label ?? 'View on GitHub'}
                     <ArrowUpRight size={15} aria-hidden="true" />
                   </a>
-                )}
+                ))}
                 {project.liveUrl && (
                   <a href={project.liveUrl} target="_blank" rel="noopener noreferrer" className="btn btn-secondary">
                     Live site
@@ -151,16 +176,16 @@ function CaseStudyView({ project, cs }: { project: Project; cs: CaseStudy }) {
                     <dd className="text-fg tabular-nums">{project.year}</dd>
                   </div>
                 )}
-                {project.repoUrl && (
-                  <div className="flex items-baseline justify-between gap-4 px-5 py-4">
-                    <dt className="font-mono text-[11px] tracking-wider text-fg-subtle uppercase">Repository</dt>
+                {repos.map((repo) => (
+                  <div key={repo.url} className="flex items-baseline justify-between gap-4 px-5 py-4">
+                    <dt className="shrink-0 font-mono text-[11px] tracking-wider text-fg-subtle uppercase">{repo.label ? repo.label.replace(' Code', '') : 'Repository'}</dt>
                     <dd className="min-w-0">
-                      <a href={project.repoUrl} target="_blank" rel="noopener noreferrer" className="link-underline block truncate text-fg">
-                        {project.repoUrl.replace('https://github.com/', '')}
+                      <a href={repo.url} target="_blank" rel="noopener noreferrer" className="link-underline block truncate text-fg">
+                        {repos.length > 1 ? repo.url.replace(/^https:\/\/github\.com\/[^/]+\//, '') : repo.url.replace('https://github.com/', '')}
                       </a>
                     </dd>
                   </div>
-                )}
+                ))}
                 <div className="px-5 py-4">
                   <dt className="font-mono text-[11px] tracking-wider text-fg-subtle uppercase">Key technologies</dt>
                   <dd className="mt-3 flex flex-wrap gap-1.5">
@@ -227,6 +252,13 @@ function CaseStudyView({ project, cs }: { project: Project; cs: CaseStudy }) {
             <ArchitectureDiagram diagram={cs.diagram} />
           </CaseSection>
 
+          {cs.sections?.map((section) => (
+            <CaseSection key={section.id} id={section.id} index={++n} title={section.title}>
+              {section.intro && <p className="mb-6 max-w-3xl text-[15.5px] leading-[1.75] text-fg-muted">{section.intro}</p>}
+              {section.layout === 'grid' ? <BlockGrid items={section.items} /> : <StepList items={section.items} />}
+            </CaseSection>
+          ))}
+
           <CaseSection id="stack" index={++n} title="Technology stack">
             <dl className="card divide-y divide-line overflow-hidden">
               {cs.stack.map((group) => (
@@ -252,17 +284,7 @@ function CaseStudyView({ project, cs }: { project: Project; cs: CaseStudy }) {
 
           {cs.challenges.length > 0 && (
             <CaseSection id="challenges" index={++n} title="Engineering challenges">
-              <ol className="space-y-3">
-                {cs.challenges.map((c, i) => (
-                  <li key={c.title} className="card flex gap-5 p-5 sm:p-6">
-                    <span className="font-mono text-[12px] text-fg-faint">{String(i + 1).padStart(2, '0')}</span>
-                    <div>
-                      <h3 className="text-[15.5px] font-semibold text-fg">{c.title}</h3>
-                      <p className="mt-2 text-[14.5px] leading-relaxed text-fg-muted">{c.description}</p>
-                    </div>
-                  </li>
-                ))}
-              </ol>
+              <StepList items={cs.challenges} />
             </CaseSection>
           )}
 
@@ -294,23 +316,33 @@ function CaseStudyView({ project, cs }: { project: Project; cs: CaseStudy }) {
             </CaseSection>
           )}
 
-          {project.repoUrl && (
+          {repos.length > 0 && (
             <CaseSection id="source" index={++n} title="Source code">
-              <a
-                href={project.repoUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="card card-interactive group flex max-w-xl items-center gap-4 p-5"
-              >
-                <span className="flex size-11 items-center justify-center rounded-[var(--radius-md)] border border-line bg-white/[0.02] text-fg">
-                  <GitHubIcon size={20} />
-                </span>
-                <span className="min-w-0 flex-1">
-                  <span className="block text-[15px] font-medium text-fg">GitHub repository</span>
-                  <span className="block truncate font-mono text-[12px] text-fg-subtle">{project.repoUrl.replace('https://', '')}</span>
-                </span>
-                <ArrowUpRight size={16} className="text-fg-subtle transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden="true" />
-              </a>
+              <ul className={`grid grid-cols-1 gap-3 ${repos.length > 1 ? 'md:grid-cols-2' : 'max-w-xl'}`}>
+                {repos.map((repo) => (
+                  <li key={repo.url}>
+                    <a
+                      href={repo.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="card card-interactive group flex items-center gap-4 p-5"
+                    >
+                      <span className="flex size-11 shrink-0 items-center justify-center rounded-[var(--radius-md)] border border-line bg-white/[0.02] text-fg">
+                        <GitHubIcon size={20} />
+                      </span>
+                      <span className="min-w-0 flex-1">
+                        <span className="block text-[15px] font-medium text-fg">{repo.label ?? 'GitHub repository'}</span>
+                        <span className="block truncate font-mono text-[12px] text-fg-subtle">{repo.url.replace('https://', '')}</span>
+                      </span>
+                      <ArrowUpRight
+                        size={16}
+                        className="shrink-0 text-fg-subtle transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                        aria-hidden="true"
+                      />
+                    </a>
+                  </li>
+                ))}
+              </ul>
             </CaseSection>
           )}
         </div>

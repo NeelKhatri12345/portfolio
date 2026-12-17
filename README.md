@@ -34,7 +34,8 @@ Rules the UI follows:
 - **Email / LinkedIn:** set `email` and `linkedinUrl` in `profile.ts`. They then appear in the profile's Connect list, the Contact section, footer, command palette and structured data automatically.
 - **Resume:** place your PDF at `public/resume/Neel-Khatri-Resume.pdf` (or change `resumePath`). The Resume buttons only appear when that file exists at build time.
 - **Project status / year:** keep them `null` unless verified.
-- **Repository links:** a project's **View on GitHub** buttons appear whenever `repoUrl` is set. The repositories must be public for visitors to open them.
+- **Repository links:** a project's **View on GitHub** buttons appear whenever `repoUrl` is set. For projects split across several repositories, use `repos` (a list of `{ label, url }`) instead — each gets its own labelled button. Repositories must be public for visitors to open them.
+- **Extra case-study sections:** `caseStudy.sections` adds project-specific sections (e.g. module structure, pipeline, security) after the architecture diagram, as a grid or numbered steps.
 - **Projects** live only on `/projects`; the homepage is a personal introduction and never lists project cards.
 
 Case-study narratives (challenges, decisions) in `projects.ts` are marked `REVIEW` — adjust the wording so it matches exactly what you implemented.

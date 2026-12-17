@@ -1,4 +1,4 @@
-import type { Project, ProjectCategory } from './types.ts';
+import type { Project, ProjectCategory, RepoLink } from './types.ts';
 
 /**
  * All project content lives here.
@@ -18,6 +18,257 @@ export const categoryLabels: Record<ProjectCategory, string> = {
 
 export const projects: Project[] = [
   {
+    slug: 'multi-env-aws-delivery-platform',
+    title: 'Multi-Environment AWS Delivery Platform',
+    shortTitle: 'Multi-Environment AWS Delivery Platform',
+    tagline: 'Infrastructure as code and secure CI/CD on AWS',
+    description:
+      'A Terraform-based AWS infrastructure and application delivery platform that provisions separate Development and Production environments and automates containerized application delivery with GitHub Actions.',
+    kind: 'featured',
+    categories: ['cloud-devops'],
+    status: null,
+    year: 2026, // Verified from the repository creation dates.
+    repoUrl: null,
+    repos: [
+      { label: 'Infrastructure Code', url: 'https://github.com/NeelKhatri12345/multi-env-aws-delivery-platform' },
+      { label: 'Application Code', url: 'https://github.com/NeelKhatri12345/platform-demo' },
+    ],
+    liveUrl: null,
+    tags: ['Terraform', 'AWS', 'GitHub Actions', 'Docker', 'GitHub OIDC', 'Systems Manager', 'ECR', 'FastAPI'],
+    caseStudy: {
+      overview:
+        'The platform is split across two repositories. The infrastructure repository uses Terraform to provision a shared VPC, separate Development and Production EC2 hosts, a shared container registry, IAM roles, monitoring and the Systems Manager documents that perform deployments. The application repository holds a small FastAPI service and the GitHub Actions workflows that test it, package it as a Docker image and deliver it to each environment.',
+      problem:
+        'Deploying an application by hand — logging into a server over SSH, pulling code and restarting it — is slow, hard to repeat and easy to get wrong. It also tends to rely on long-lived credentials and open ports. The objectives were to define every environment as code, keep Development and Production separate, deliver changes through an automated pipeline without stored AWS keys or SSH access, and make sure Production only ever receives an image that was explicitly chosen for it.',
+      built: [
+        'Reusable Terraform modules for networking, compute, IAM, ECR, CloudWatch and GitHub OIDC.',
+        'An S3 remote state backend with versioning, encryption and native lock files, bootstrapped separately.',
+        'Separate Development and Production EC2 environments with isolated Terraform state, inside one shared VPC.',
+        'EC2 hosts managed only through AWS Systems Manager — no inbound SSH.',
+        'A shared Amazon ECR repository with immutable tags and scan on push.',
+        'GitHub Actions workflows that test, build and smoke-test the image, publish it to ECR and deploy it to Development.',
+        'GitHub OIDC federation instead of stored AWS access keys.',
+        'SSM-based deployments with health checks and automatic restore of the previous container.',
+        'A manually triggered, digest-verified promotion workflow for Production.',
+      ],
+      stack: [
+        { group: 'Cloud', items: ['AWS EC2', 'VPC', 'IAM', 'S3', 'ECR', 'Systems Manager', 'CloudWatch', 'STS'] },
+        { group: 'Infrastructure as Code', items: ['Terraform'] },
+        { group: 'CI/CD', items: ['GitHub Actions'] },
+        { group: 'Containers', items: ['Docker'] },
+        { group: 'Security', items: ['GitHub OIDC', 'IAM roles & policies'] },
+        { group: 'Application', items: ['Python', 'FastAPI', 'pytest'] },
+      ],
+      features: [],
+      sections: [
+        {
+          id: 'terraform',
+          title: 'Terraform module structure',
+          intro:
+            'Infrastructure is composed from reusable modules. A bootstrap root creates the state bucket once, and separate Development and Production roots assemble the modules, each with its own state file.',
+          layout: 'grid',
+          items: [
+            {
+              title: 'bootstrap',
+              description: 'One-time root that creates the S3 state bucket — versioned, AES-256 encrypted, with public access blocked.',
+            },
+            {
+              title: 'networking',
+              description: 'VPC with two public subnets across two Availability Zones (one per environment), an Internet Gateway and a public route table.',
+            },
+            {
+              title: 'compute',
+              description: 'EC2 Docker host and its security group, with IMDSv2 required and an encrypted gp3 root volume.',
+            },
+            {
+              title: 'iam',
+              description: 'Per-environment EC2 instance role and profile: Systems Manager core permissions plus pull-only access to the shared ECR repository.',
+            },
+            {
+              title: 'ecr',
+              description: 'Shared container repository with immutable tags, scan on push and a lifecycle policy that expires untagged images.',
+            },
+            {
+              title: 'cloudwatch',
+              description: 'CPU-utilization and status-check alarms for each instance, plus a reserved application log group.',
+            },
+            {
+              title: 'github-actions-oidc',
+              description: 'IAM role trusted by GitHub’s OIDC provider, limited to an exact audience and repository subject.',
+            },
+            {
+              title: 'environments/dev · prod',
+              description:
+                'Development owns the shared VPC, ECR repository and OIDC role. Production reads them through terraform_remote_state instead of duplicating them.',
+            },
+          ],
+        },
+        {
+          id: 'pipeline',
+          title: 'CI/CD pipeline workflow',
+          intro:
+            'Application delivery runs from the application repository’s GitHub Actions workflows. Development deploys automatically; Production is a separate, manual step.',
+          layout: 'steps',
+          items: [
+            {
+              title: 'Test and build',
+              description:
+                'On every push or pull request to main, the workflow runs the pytest suite, builds the Docker image and smoke-tests the container’s /health endpoint. Pull requests stop here.',
+            },
+            {
+              title: 'Authenticate with OIDC',
+              description: 'On pushes to main, GitHub Actions exchanges its OIDC token for short-lived AWS credentials by assuming an IAM role.',
+            },
+            {
+              title: 'Publish to ECR',
+              description: 'The image is tagged with the full Git commit SHA and pushed to the shared, immutable-tag ECR repository.',
+            },
+            {
+              title: 'Deploy to Development',
+              description: 'The workflow triggers the Development deployment document through SSM Run Command and polls the result until it succeeds or fails.',
+            },
+            {
+              title: 'Health-checked rollout on the instance',
+              description:
+                'The SSM document pulls the new image before touching the running container, starts it, and polls /health. If the check fails, the previous container is restored.',
+            },
+            {
+              title: 'Promote to Production',
+              description:
+                'A manually triggered workflow takes an image tag and its expected digest, compares that digest with the one in ECR, and deploys to Production only when they match.',
+            },
+          ],
+        },
+        {
+          id: 'security',
+          title: 'Security implementation',
+          layout: 'grid',
+          items: [
+            {
+              title: 'No long-lived AWS keys',
+              description:
+                'GitHub Actions authenticates through OIDC. The IAM trust policy only accepts the expected audience and the application repository’s main-branch subject.',
+            },
+            {
+              title: 'Scoped pipeline permissions',
+              description:
+                'The pipeline role can push only to the shared ECR repository and send commands only to each environment’s deployment document and instance.',
+            },
+            {
+              title: 'No inbound SSH',
+              description: 'Security groups define no inbound rules. Instances are reached and deployed to exclusively through AWS Systems Manager.',
+            },
+            {
+              title: 'Least-privilege instance roles',
+              description: 'Each environment’s instance role has Systems Manager core permissions and pull-only access to the container registry.',
+            },
+            {
+              title: 'Hardened instances',
+              description:
+                'IMDSv2 is required and root volumes are encrypted. The application port is bound to loopback and health-checked from inside the instance.',
+            },
+            {
+              title: 'Protected state and artifacts',
+              description:
+                'Terraform state is versioned, encrypted and private. ECR tags cannot be overwritten, and Production promotion verifies the image digest.',
+            },
+          ],
+        },
+      ],
+      challenges: [
+        {
+          title: 'Sharing infrastructure without duplicating it',
+          description:
+            'Both environments need the same network, registry and pipeline role, but each has its own state. The Development root owns the shared resources and exports them; the Production root reads them with terraform_remote_state, and each root still owns its own environment’s IAM role.',
+        },
+        {
+          title: 'Deploying without SSH',
+          description:
+            'With no inbound access to the instances, deployment logic lives in Terraform-managed SSM Command documents. The pipeline sends a command and polls its invocation result instead of connecting to the host.',
+        },
+        {
+          title: 'Failing safely',
+          description:
+            'A bad release should not leave an environment broken. The previous container is kept until the new one passes its health check and is restored if it does not — behavior that was deliberately tested in Development with an intentionally unhealthy image.',
+        },
+      ],
+      decisions: [
+        {
+          title: 'One VPC, separate hosts and state',
+          description: 'Development and Production run on separate EC2 instances with separate state files inside a single VPC, keeping the setup cost-conscious with no NAT Gateway.',
+        },
+        {
+          title: 'Systems Manager instead of SSH',
+          description: 'Removes the need for key pairs and open port 22, and makes every deployment an auditable SSM command.',
+        },
+        {
+          title: 'Immutable, commit-addressed images',
+          description: 'Tagging images with the commit SHA in an immutable repository means a tag always refers to exactly one build.',
+        },
+        {
+          title: 'Two repositories',
+          description: 'Infrastructure and application code evolve independently. The application workflows are self-contained and call the SSM documents defined by the infrastructure.',
+        },
+      ],
+      deployment: [
+        'Terraform is applied from an operator workstation in order: bootstrap, then Development, then Production.',
+        'Each environment has its own state file in the shared S3 backend.',
+        'Development receives every successful build from main automatically.',
+        'Production is updated only through the manual, digest-verified promotion workflow.',
+      ],
+      scopeNote:
+        'The Terraform workflows in the infrastructure repository are placeholders, so infrastructure changes are applied manually and drift detection is not automated. CloudWatch log groups are reserved but application logs are not shipped yet. High availability, auto scaling, load balancing and private subnets are outside this version, and rollback has been tested in Development only.',
+      diagram: {
+        title: 'Multi-Environment AWS Delivery Platform architecture',
+        caption: 'Application delivery from GitHub to Development and Production, on Terraform-managed AWS infrastructure.',
+        stages: [
+          {
+            label: 'Source',
+            nodes: [
+              { label: 'platform-demo', detail: 'FastAPI app' },
+              { label: 'Push to main', detail: 'Pull requests: CI only', tone: 'muted' },
+            ],
+          },
+          {
+            label: 'GitHub Actions',
+            nodes: [
+              { label: 'pytest · Docker build', detail: 'Unit tests & image' },
+              { label: 'Smoke test', detail: 'GET /health' },
+            ],
+          },
+          {
+            label: 'Authentication',
+            nodes: [{ label: 'GitHub OIDC', detail: 'STS temporary credentials', tone: 'accent' }],
+          },
+          {
+            label: 'Registry',
+            nodes: [{ label: 'Amazon ECR', detail: 'Commit-SHA tags · immutable' }],
+          },
+          {
+            label: 'Deployment',
+            nodes: [{ label: 'SSM Run Command', detail: 'Health check · restore', tone: 'accent' }],
+          },
+          {
+            label: 'Environments',
+            nodes: [
+              { label: 'Development EC2', detail: 'Automatic on main' },
+              { label: 'Production EC2', detail: 'Manual · digest-verified', tone: 'accent' },
+            ],
+          },
+        ],
+        foundation: {
+          label: 'Terraform-managed foundation',
+          nodes: [
+            { label: 'Shared VPC', detail: 'Public subnets · IGW' },
+            { label: 'IAM', detail: 'Instance roles · OIDC role' },
+            { label: 'S3 remote state', detail: 'Versioned · encrypted' },
+            { label: 'CloudWatch', detail: 'EC2 alarms' },
+          ],
+        },
+      },
+    },
+  },
+  {
     slug: 'cloudnova',
     title: 'CloudNova – Autonomous Infrastructure Cost Optimization Platform',
     shortTitle: 'CloudNova',
@@ -25,6 +276,7 @@ export const projects: Project[] = [
     description:
       'An AWS-focused infrastructure discovery and cost optimization platform that analyzes cloud resources, cost information, and monitoring data to generate actionable optimization recommendations.',
     kind: 'featured',
+    wide: true,
     categories: ['cloud-devops'],
     status: null,
     year: null,
@@ -447,4 +699,10 @@ export const caseStudies = projects.filter((p) => p.caseStudy);
 
 export function getProject(slug: string | undefined) {
   return projects.find((p) => p.slug === slug && p.caseStudy);
+}
+
+/** A project's repositories; `label` is null for a single, unlabelled `repoUrl`. */
+export function projectRepos(project: Project): (Omit<RepoLink, 'label'> & { label: string | null })[] {
+  if (project.repos?.length) return project.repos;
+  return project.repoUrl ? [{ label: null, url: project.repoUrl }] : [];
 }

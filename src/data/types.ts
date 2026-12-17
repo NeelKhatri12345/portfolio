@@ -67,6 +67,12 @@ export interface ArchitectureDiagramData {
   foundation?: { label: string; nodes: DiagramNode[] };
 }
 
+export interface RepoLink {
+  /** Button / row label, e.g. "Infrastructure Code". */
+  label: string;
+  url: string;
+}
+
 export interface Project {
   slug: string;
   title: string;
@@ -74,12 +80,16 @@ export interface Project {
   tagline: string;
   description: string;
   kind: ProjectKind;
+  /** Shows the project as the full-width card (with its key capabilities) at the top of its group. */
+  wide?: boolean;
   categories: ProjectCategory[];
   /** Only set when verified. */
   status: string | null;
   /** Only set when verified. */
   year: number | null;
   repoUrl: string | null;
+  /** Use instead of `repoUrl` when a project spans several labelled repositories. */
+  repos?: RepoLink[];
   liveUrl: string | null;
   /** Short list of the most representative technologies for cards. */
   tags: string[];
@@ -98,8 +108,19 @@ export interface CaseStudy {
   decisions: TextBlock[];
   deployment: string[];
   diagram: ArchitectureDiagramData;
+  /** Project-specific sections rendered after the architecture diagram. */
+  sections?: CaseStudySection[];
   /** Clarifies scope honestly — things that are intentionally not claimed. */
   scopeNote?: string;
+}
+
+export interface CaseStudySection {
+  id: string;
+  title: string;
+  intro?: string;
+  /** `grid` for parallel items, `steps` for an ordered sequence. */
+  layout: 'grid' | 'steps';
+  items: TextBlock[];
 }
 
 export interface SkillGroup {

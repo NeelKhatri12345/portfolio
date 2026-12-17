@@ -20,7 +20,7 @@ export const projectsMeta: RouteMeta = {
   path: '/projects',
   title: `Projects — ${profile.name}`,
   description:
-    'Cloud, DevOps, AI/ML and full-stack projects by Neel Khatri, including CloudNova, WealthWise AI, CloudNotes and CI/CD engineering labs.',
+    'Cloud, DevOps, AI/ML and full-stack projects by Neel Khatri, including the Multi-Environment AWS Delivery Platform, CloudNova, WealthWise AI, CloudNotes and CI/CD engineering labs.',
 };
 
 export const certificationsMeta: RouteMeta = {

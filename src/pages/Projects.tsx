@@ -94,10 +94,13 @@ export default function Projects() {
         {visible.length === 0 && <p className="py-20 text-center text-fg-subtle">No projects in this category yet.</p>}
 
         {groups.map((group) => {
-          const items = visible.filter((p) => p.kind === group.kind);
+          // Wide projects lead their group; a card that is alone in its group also fills the row.
+          const items = visible.filter((p) => p.kind === group.kind).sort((a, b) => Number(Boolean(b.wide)) - Number(Boolean(a.wide)));
           if (!items.length) return null;
-          // With an odd number of cards the first one spans the full row, so no grid cell is left empty.
-          const spanFirst = items.length % 2 === 1;
+          const isFeature = (p: Project) => Boolean(p.wide) || items.length === 1;
+          const regular = items.filter((p) => !isFeature(p));
+          // An unpaired last regular card stretches across the row but keeps the standard card layout.
+          const lastUnpaired = regular.length % 2 === 1 ? regular[regular.length - 1] : null;
           return (
             <section key={group.id} aria-labelledby={`group-${group.id}`} className="mb-20 last:mb-0">
               <div className="mb-8 flex flex-col gap-1 border-b border-line pb-5 sm:flex-row sm:items-end sm:justify-between">
@@ -108,9 +111,9 @@ export default function Projects() {
               </div>
               <div className="grid gap-5 md:grid-cols-2">
                 {items.map((p, i) => {
-                  const feature = spanFirst && i === 0;
+                  const feature = isFeature(p);
                   return (
-                    <Reveal key={`${filter}-${p.slug}`} delay={(i % 2) * 70} className={`flex ${feature ? 'md:col-span-2' : ''}`}>
+                    <Reveal key={`${filter}-${p.slug}`} delay={(i % 2) * 70} className={`flex ${feature || p === lastUnpaired ? 'md:col-span-2' : ''}`}>
                       <ProjectCard project={p} variant={feature ? 'feature' : 'standard'} />
                     </Reveal>
                   );
