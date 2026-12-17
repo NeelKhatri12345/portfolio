@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router';
-import { ArrowRight, ArrowUpRight, Award, FileDown, GraduationCap, Mail, MapPin } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Award, FileDown, FileText, GraduationCap, Mail, MapPin } from 'lucide-react';
 import { GitHubIcon, LinkedInIcon, Monogram } from '../icons/BrandIcons';
 import { profile } from '../../data/profile';
 import { education } from '../../data/education';
@@ -87,6 +87,18 @@ export function ProfileIntro() {
               View Projects
               <ArrowRight size={16} className="transition-transform duration-300 group-hover:translate-x-0.5" aria-hidden="true" />
             </Link>
+            {resumeUrl && (
+              <>
+                <Link to="/resume" className="btn btn-secondary">
+                  <FileText size={16} aria-hidden="true" />
+                  View Resume
+                </Link>
+                <a href={resumeUrl} download={resumeUrl.split('/').pop()} className="btn btn-secondary">
+                  <FileDown size={16} aria-hidden="true" />
+                  Download Resume
+                </a>
+              </>
+            )}
             <a
               href="/#contact"
               onClick={(e) => {
@@ -97,12 +109,6 @@ export function ProfileIntro() {
             >
               Get in Touch
             </a>
-            {resumeUrl && (
-              <a href={resumeUrl} download className="btn btn-secondary">
-                <FileDown size={16} aria-hidden="true" />
-                Resume
-              </a>
-            )}
           </div>
         </div>
 
@@ -148,12 +154,12 @@ export function ProfileIntro() {
                       <li key={link.id}>
                         <a
                           href={link.href}
-                          className="group flex items-center gap-3 rounded-[var(--radius-sm)] px-3 py-2.5 transition-colors hover:bg-white/[0.03]"
+                          className="group flex items-center gap-3 rounded-[var(--radius-sm)] px-3 py-2.5 transition-colors hover:bg-overlay/[0.03]"
                           {...(link.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                           {...(link.id === 'resume' ? { download: '' } : {})}
                           aria-label={`${link.label}: ${link.value}${link.external ? ' (opens in a new tab)' : ''}`}
                         >
-                          <span className="flex size-8 shrink-0 items-center justify-center rounded-[var(--radius-sm)] border border-line bg-white/[0.02] text-fg-muted transition-colors group-hover:border-accent/40 group-hover:text-accent-soft">
+                          <span className="flex size-8 shrink-0 items-center justify-center rounded-[var(--radius-sm)] border border-line bg-overlay/[0.02] text-fg-muted transition-colors group-hover:border-accent/40 group-hover:text-accent-soft">
                             {contactIcons[link.id]}
                           </span>
                           <span className="min-w-0 flex-1">
@@ -180,7 +186,7 @@ export function ProfileIntro() {
         {sortedCerts.length > 0 && (
           <div className="flex flex-col gap-4 border-t border-line pt-6 animate-fade-up [animation-delay:280ms] lg:col-span-12 lg:flex-row lg:items-center lg:justify-between">
             <div className="flex items-start gap-3.5 md:items-center">
-              <span className="flex size-9 shrink-0 items-center justify-center rounded-[var(--radius-sm)] border border-[#ff9900]/30 bg-[#ff9900]/[0.08] text-[#ffb547]">
+              <span className="flex size-9 shrink-0 items-center justify-center rounded-[var(--radius-sm)] border border-[#ff9900]/30 bg-[#ff9900]/[0.08] text-[#ffb547] light:text-[#b45309]">
                 <Award size={17} strokeWidth={1.7} aria-hidden="true" />
               </span>
               <p className="flex flex-col gap-1.5 text-[14px] font-medium text-fg md:flex-row md:flex-wrap md:items-center md:gap-x-3">

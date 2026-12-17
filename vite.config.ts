@@ -11,7 +11,7 @@ const resumeAvailable = Boolean(
 );
 
 export default defineConfig({
-  plugins: [react(), tailwindcss(), seoPlugin()],
+  plugins: [react(), tailwindcss(), seoPlugin({ resumeAvailable })],
   define: {
     __RESUME_AVAILABLE__: JSON.stringify(resumeAvailable),
   },

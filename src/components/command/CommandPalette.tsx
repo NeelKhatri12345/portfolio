@@ -112,7 +112,7 @@ function CommandPaletteDialog({ onClose }: { onClose: () => void }) {
         role="dialog"
         aria-modal="true"
         aria-label="Command palette"
-        className="relative w-full max-w-[560px] overflow-hidden rounded-[var(--radius-lg)] border border-line-strong bg-ink-850 shadow-[0_30px_80px_-20px_rgb(0_0_0/0.8),0_0_0_1px_rgb(79_140_255/0.06)] animate-[fade-up_0.25s_var(--ease-out-soft)_both]"
+        className="relative w-full max-w-[560px] overflow-hidden rounded-[var(--radius-lg)] border border-line-strong bg-ink-850 shadow-[0_30px_80px_-20px_var(--color-shadow),0_0_0_1px_rgb(79_140_255/0.06)] animate-[fade-up_0.25s_var(--ease-out-soft)_both]"
       >
         <div className="flex items-center gap-3 border-b border-line px-4">
           <Search size={16} strokeWidth={1.8} className="shrink-0 text-fg-subtle" aria-hidden="true" />
@@ -158,12 +158,12 @@ function CommandPaletteDialog({ onClose }: { onClose: () => void }) {
                     onMouseMove={() => setActiveIndex(index)}
                     onClick={() => execute(command)}
                     className={`group flex cursor-pointer items-center gap-3 rounded-[var(--radius-sm)] px-3 py-2.5 text-sm transition-colors ${
-                      active ? 'bg-white/[0.06] text-fg' : 'text-fg-muted'
+                      active ? 'bg-overlay/[0.06] text-fg' : 'text-fg-muted'
                     }`}
                   >
                     <span
                       className={`flex size-7 shrink-0 items-center justify-center rounded-[var(--radius-sm)] border transition-colors ${
-                        active ? 'border-accent/40 bg-accent-faint text-accent-soft' : 'border-line bg-white/[0.02] text-fg-subtle'
+                        active ? 'border-accent/40 bg-accent-faint text-accent-soft' : 'border-line bg-overlay/[0.02] text-fg-subtle'
                       }`}
                     >
                       {command.icon}

@@ -8,6 +8,15 @@
     <meta name="author" content="Neel Khatri" />
     <meta name="theme-color" content="#08090b" />
     <meta name="color-scheme" content="dark" />
+    <script>
+      try {
+        if (localStorage.getItem('theme') === 'light') {
+          document.documentElement.dataset.theme = 'light';
+          document.querySelector('meta[name="theme-color"]').content = '#f6f7f9';
+          document.querySelector('meta[name="color-scheme"]').content = 'light';
+        }
+      } catch (e) {}
+    </script>
     <link rel="canonical" href="" />
 
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />

@@ -21,7 +21,7 @@ export function CertificationCard({ cert }: { cert: Certification }) {
           width={340}
           height={340}
           decoding="async"
-          className={`shrink-0 drop-shadow-[0_12px_24px_rgb(0_0_0/0.55)] ${featured ? 'size-32 sm:size-40' : 'size-24 sm:size-28'}`}
+          className={`shrink-0 drop-shadow-[0_12px_24px_var(--color-shadow)] ${featured ? 'size-32 sm:size-40' : 'size-24 sm:size-28'}`}
         />
         <div className="min-w-0">
           <p className="flex flex-wrap items-center gap-2">

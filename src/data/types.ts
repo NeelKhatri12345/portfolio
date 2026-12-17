@@ -21,8 +21,8 @@ export interface Profile {
   githubUrl: string | null;
   linkedinUrl: string | null;
   /**
-   * Path of the resume inside `public/` (e.g. "/resume/Neel-Khatri-Resume.pdf").
-   * The Resume button only renders if this file exists at build time.
+   * Path of the resume inside `public/` (e.g. "/resume/Neel_Khatri_Resume.pdf").
+   * The Resume links and the /resume viewer only activate if this file exists at build time.
    */
   resumePath: string | null;
   siteUrl: string;

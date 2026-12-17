@@ -26,9 +26,9 @@ export const profile: Profile = {
   githubUrl: 'https://github.com/NeelKhatri12345',
   linkedinUrl: 'https://www.linkedin.com/in/neel-khatri-20b9b2273',
 
-  // EDIT: drop your PDF at public/resume/Neel-Khatri-Resume.pdf (or change this path).
-  // The Resume buttons appear automatically once the file exists at build time.
-  resumePath: '/resume/Neel-Khatri-Resume.pdf',
+  // EDIT: drop your PDF at public/resume/Neel_Khatri_Resume.pdf (or change this path).
+  // The Resume links and the /resume viewer activate automatically once the file exists at build time.
+  resumePath: '/resume/Neel_Khatri_Resume.pdf',
 
   siteUrl: 'https://neelkhatri.com',
 

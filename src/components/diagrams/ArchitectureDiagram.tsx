@@ -20,14 +20,14 @@ function Connector() {
   return (
     <div aria-hidden="true" className="flex shrink-0 items-center justify-center py-1.5 lg:w-7 lg:py-0">
       <svg viewBox="0 0 12 28" className="h-7 w-3 lg:hidden" fill="none">
-        <path d="M6 0 V24" stroke="rgba(255,255,255,0.14)" />
-        <path d="M6 0 V24" stroke="#4f8cff" className="flow-line" />
-        <path d="M2 21 L6 26 L10 21" stroke="#4f8cff" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M6 0 V24" className="stroke-line-strong" />
+        <path d="M6 0 V24" className="flow-line stroke-accent" />
+        <path d="M2 21 L6 26 L10 21" className="stroke-accent" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
       <svg viewBox="0 0 28 12" className="hidden h-3 w-7 lg:block" fill="none">
-        <path d="M0 6 H24" stroke="rgba(255,255,255,0.14)" />
-        <path d="M0 6 H24" stroke="#4f8cff" className="flow-line" />
-        <path d="M21 2 L26 6 L21 10" stroke="#4f8cff" strokeLinecap="round" strokeLinejoin="round" />
+        <path d="M0 6 H24" className="stroke-line-strong" />
+        <path d="M0 6 H24" className="flow-line stroke-accent" />
+        <path d="M21 2 L26 6 L21 10" className="stroke-accent" strokeLinecap="round" strokeLinejoin="round" />
       </svg>
     </div>
   );
@@ -40,7 +40,7 @@ function Connector() {
 export function ArchitectureDiagram({ diagram }: { diagram: ArchitectureDiagramData }) {
   return (
     <figure className="card relative overflow-hidden">
-      <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(rgb(255_255_255/0.05)_1px,transparent_1px)] [background-size:18px_18px]" />
+      <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(var(--grid-dot)_1px,transparent_1px)] [background-size:18px_18px]" />
       <div className="relative p-5 sm:p-7">
         <ol className="flex flex-col lg:flex-row lg:items-stretch" aria-label={diagram.title}>
           {diagram.stages.map((stage, i) => (

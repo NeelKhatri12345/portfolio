@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type MouseEvent } from 'react';
 import { Link, useLocation } from 'react-router';
-import { ChevronDown, FileDown, Menu, Search, X } from 'lucide-react';
+import { ChevronDown, Menu, Search, X } from 'lucide-react';
 import { Monogram } from './icons/BrandIcons';
 import { Kbd } from './ui/Kbd';
+import { ThemeToggle } from './ui/ThemeToggle';
 import { isMac, useCommandPalette } from './command/CommandPaletteContext';
 import { moreLinks, observedSections, type SectionLink } from '../lib/navigation';
 import { profile } from '../data/profile';
@@ -30,6 +31,7 @@ export function Navbar() {
   const isHome = location.pathname === '/';
   const onProjects = location.pathname.startsWith('/projects');
   const onCertifications = location.pathname.startsWith('/certifications');
+  const onResume = location.pathname.startsWith('/resume');
   const scrolled = useScrolled();
   const activeSection = useActiveSection(observedSections, isHome);
   const goToSection = useSectionNavigation();
@@ -143,6 +145,14 @@ export function Navbar() {
                 <ActiveBar active={onCertifications} />
               </Link>
             </li>
+            {resumeUrl && (
+              <li>
+                <Link to="/resume" aria-current={onResume ? 'page' : undefined} className={linkClass(onResume)}>
+                  Resume
+                  <ActiveBar active={onResume} />
+                </Link>
+              </li>
+            )}
             <li>
               <div
                 ref={moreRef}
@@ -174,7 +184,7 @@ export function Navbar() {
                   <ul
                     id="more-menu"
                     onKeyDown={onMoreListKeyDown}
-                    className="absolute top-full right-0 mt-3 w-56 overflow-hidden rounded-[var(--radius-md)] border border-line-strong bg-ink-900/95 p-1.5 shadow-[0_24px_60px_-20px_rgb(0_0_0/0.9)] backdrop-blur-xl animate-fade-up [animation-duration:0.25s]"
+                    className="absolute top-full right-0 mt-3 w-56 overflow-hidden rounded-[var(--radius-md)] border border-line-strong bg-ink-900/95 p-1.5 shadow-[0_24px_60px_-20px_var(--color-shadow)] backdrop-blur-xl animate-fade-up [animation-duration:0.25s]"
                   >
                     {moreLinks.map((link) => {
                       const active = current === link.section;
@@ -185,7 +195,7 @@ export function Navbar() {
                             href={`/#${link.section}`}
                             onClick={(e) => onSectionClick(e, link)}
                             aria-current={active ? 'location' : undefined}
-                            className={`flex items-center justify-between rounded-[var(--radius-sm)] px-3 py-2 text-[13.5px] transition-colors hover:bg-white/[0.05] hover:text-fg focus-visible:bg-white/[0.05] focus-visible:text-fg focus-visible:outline-none ${
+                            className={`flex items-center justify-between rounded-[var(--radius-sm)] px-3 py-2 text-[13.5px] transition-colors hover:bg-overlay/[0.05] hover:text-fg focus-visible:bg-overlay/[0.05] focus-visible:text-fg focus-visible:outline-none ${
                               active ? 'text-fg' : 'text-fg-muted'
                             }`}
                           >
@@ -206,27 +216,23 @@ export function Navbar() {
           <button
             type="button"
             onClick={() => setPaletteOpen(true)}
-            className="flex h-9 items-center gap-2 rounded-[var(--radius-sm)] border border-line bg-white/[0.02] pr-1.5 pl-3 text-[13px] text-fg-subtle transition-colors hover:border-line-strong hover:text-fg-muted"
+            className="flex h-9 items-center gap-2 rounded-[var(--radius-sm)] border border-line bg-overlay/[0.02] px-2.5 text-[13px] text-fg-subtle transition-colors hover:border-line-strong hover:text-fg-muted lg:pr-1.5 lg:pl-3"
             aria-label="Open command palette"
             aria-keyshortcuts={isMac ? 'Meta+K' : 'Control+K'}
           >
             <Search size={14} strokeWidth={1.8} aria-hidden="true" />
-            <span>Search</span>
-            <span className="ml-3 flex gap-0.5">
+            <span className="hidden lg:inline">Search</span>
+            <span className="ml-3 hidden gap-0.5 lg:flex">
               <Kbd>{isMac ? '⌘' : 'Ctrl'}</Kbd>
               <Kbd>K</Kbd>
             </span>
           </button>
 
-          {resumeUrl && (
-            <a href={resumeUrl} target="_blank" rel="noopener" className="btn btn-secondary btn-sm ml-2">
-              <FileDown size={14} aria-hidden="true" />
-              Resume
-            </a>
-          )}
+          <ThemeToggle className="ml-2 flex size-9 items-center justify-center rounded-[var(--radius-sm)] border border-line bg-overlay/[0.02] text-fg-subtle transition-colors hover:border-line-strong hover:text-fg" />
         </div>
 
         <div className="flex items-center gap-1 md:hidden">
+          <ThemeToggle className="flex size-10 items-center justify-center rounded-[var(--radius-sm)] text-fg-muted hover:text-fg" />
           <button
             type="button"
             onClick={() => setPaletteOpen(true)}
@@ -290,6 +296,18 @@ export function Navbar() {
                   {onCertifications && <span className="size-1.5 rounded-full bg-accent" aria-hidden="true" />}
                 </Link>
               </li>
+              {resumeUrl && (
+                <li className="animate-fade-up [animation-delay:55ms]">
+                  <Link
+                    to="/resume"
+                    aria-current={onResume ? 'page' : undefined}
+                    className={`flex items-center justify-between border-b border-line py-3.5 text-[17px] ${onResume ? 'text-fg' : 'text-fg-muted'}`}
+                  >
+                    Resume
+                    {onResume && <span className="size-1.5 rounded-full bg-accent" aria-hidden="true" />}
+                  </Link>
+                </li>
+              )}
             </ul>
 
             <p className="eyebrow mt-6 mb-1 animate-fade-up [animation-delay:60ms]" id="mobile-more-label">
@@ -313,12 +331,6 @@ export function Navbar() {
                 );
               })}
             </ul>
-
-            {resumeUrl && (
-              <a href={resumeUrl} target="_blank" rel="noopener" className="btn btn-secondary mt-5 w-full">
-                <FileDown size={15} aria-hidden="true" /> Resume
-              </a>
-            )}
           </div>
         </div>
       )}

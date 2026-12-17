@@ -1,5 +1,7 @@
 @import 'tailwindcss';
 
+@custom-variant light (&:where([data-theme='light'], [data-theme='light'] *));
+
 /* ---------------------------------------------------------------------------
    Design tokens
    --------------------------------------------------------------------------- */
@@ -34,6 +36,10 @@
 
   --color-success: #4ade80;
   --color-warn: #fbbf24;
+
+  /* Tints and shadows — light veils over dark surfaces, dark veils over light ones */
+  --color-overlay: #ffffff;
+  --color-shadow: rgb(0 0 0 / 0.85);
 
   --radius-xs: 4px;
   --radius-sm: 6px;
@@ -71,15 +77,68 @@
 }
 
 /* ---------------------------------------------------------------------------
+   Themes — dark is the default; `data-theme="light"` on <html> swaps the tokens
+   --------------------------------------------------------------------------- */
+:root {
+  --grid-line: rgb(255 255 255 / 0.035);
+  --grid-dot: rgb(255 255 255 / 0.05);
+  --gradient-start: #ffffff;
+  --primary-hover: #ffffff;
+  --selection-bg: rgb(79 140 255 / 0.35);
+  --selection-fg: #ffffff;
+  --scrollbar: #2a2c33;
+}
+
+:root[data-theme='light'] {
+  --color-ink-950: #f6f7f9;
+  --color-ink-900: #ffffff;
+  --color-ink-850: #f3f5f8;
+  --color-ink-800: #eceff4;
+  --color-ink-700: #e3e7ed;
+  --color-ink-600: #d5dae2;
+
+  --color-fg: #0e1116;
+  --color-fg-muted: #464c58;
+  --color-fg-subtle: #5d6370;
+  --color-fg-faint: #9ba1ac;
+
+  --color-line: rgb(14 17 22 / 0.09);
+  --color-line-strong: rgb(14 17 22 / 0.15);
+  --color-line-hover: rgb(14 17 22 / 0.26);
+
+  --color-accent: #2563eb;
+  --color-accent-strong: #1d4fd8;
+  --color-accent-soft: #1f5ad6;
+  --color-accent-faint: rgb(37 99 235 / 0.1);
+
+  --color-success: #15803d;
+  --color-warn: #b45309;
+
+  --color-overlay: #0e1116;
+  --color-shadow: rgb(15 23 42 / 0.16);
+
+  --grid-line: rgb(14 17 22 / 0.055);
+  --grid-dot: rgb(14 17 22 / 0.09);
+  --gradient-start: #0e1116;
+  --primary-hover: #262b34;
+  --selection-bg: rgb(47 111 237 / 0.2);
+  --selection-fg: #0e1116;
+  --scrollbar: #c3c8d1;
+}
+
+/* ---------------------------------------------------------------------------
    Base
    --------------------------------------------------------------------------- */
 @layer base {
   html {
     color-scheme: dark;
     background: var(--color-ink-950);
-    scrollbar-color: #2a2c33 transparent;
+    scrollbar-color: var(--scrollbar) transparent;
     -webkit-text-size-adjust: 100%;
     scroll-padding-top: 5.5rem;
+  }
+  html[data-theme='light'] {
+    color-scheme: light;
   }
 
   body {
@@ -90,8 +149,8 @@
   }
 
   ::selection {
-    background: rgb(79 140 255 / 0.35);
-    color: #fff;
+    background: var(--selection-bg);
+    color: var(--selection-fg);
   }
 
   :focus-visible {
@@ -129,8 +188,8 @@
   /* Subtle engineering grid used behind the hero and section intros */
   .bg-grid {
     background-image:
-      linear-gradient(to right, rgb(255 255 255 / 0.035) 1px, transparent 1px),
-      linear-gradient(to bottom, rgb(255 255 255 / 0.035) 1px, transparent 1px);
+      linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
     background-size: 56px 56px;
   }
 
@@ -157,20 +216,20 @@
     @apply inline-flex h-11 items-center justify-center gap-2 rounded-[var(--radius-sm)] px-5 text-sm font-medium whitespace-nowrap transition-[background-color,border-color,color,box-shadow] duration-200;
   }
   .btn-primary {
-    @apply bg-fg text-ink-950 hover:bg-white;
+    @apply bg-fg text-ink-950 hover:bg-(--primary-hover);
     box-shadow:
       0 0 0 1px rgb(255 255 255 / 0.1),
       0 8px 24px -8px rgb(79 140 255 / 0.45);
   }
   .btn-secondary {
-    @apply border border-line-strong bg-white/[0.02] text-fg hover:border-line-hover hover:bg-white/[0.05];
+    @apply border border-line-strong bg-overlay/[0.02] text-fg hover:border-line-hover hover:bg-overlay/[0.05];
   }
   .btn-sm {
     @apply h-9 px-3.5 text-[13px];
   }
 
   .tag {
-    @apply inline-flex items-center rounded-[var(--radius-xs)] border border-line bg-white/[0.02] px-2 py-0.5 font-mono text-[11px] leading-5 text-fg-muted;
+    @apply inline-flex items-center rounded-[var(--radius-xs)] border border-line bg-overlay/[0.02] px-2 py-0.5 font-mono text-[11px] leading-5 text-fg-muted;
   }
 
   .link-underline {
@@ -178,7 +237,7 @@
   }
 
   .text-gradient-accent {
-    background: linear-gradient(100deg, #ffffff 0%, var(--color-accent-soft) 45%, var(--color-accent) 100%);
+    background: linear-gradient(100deg, var(--gradient-start) 0%, var(--color-accent-soft) 45%, var(--color-accent) 100%);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;

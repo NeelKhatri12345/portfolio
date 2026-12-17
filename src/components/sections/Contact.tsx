@@ -51,7 +51,7 @@ export function Contact() {
                     {...(link.id === 'resume' ? { download: '' } : {})}
                     aria-label={`${link.label}: ${link.value}${link.external ? ' (opens in a new tab)' : ''}`}
                   >
-                    <span className="flex size-11 shrink-0 items-center justify-center rounded-[var(--radius-md)] border border-line bg-white/[0.02] text-fg-muted transition-colors group-hover:border-accent/40 group-hover:text-accent-soft">
+                    <span className="flex size-11 shrink-0 items-center justify-center rounded-[var(--radius-md)] border border-line bg-overlay/[0.02] text-fg-muted transition-colors group-hover:border-accent/40 group-hover:text-accent-soft">
                       {icons[link.id]}
                     </span>
                     <span className="min-w-0 flex-1 text-left">

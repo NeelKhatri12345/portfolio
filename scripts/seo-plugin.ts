@@ -1,7 +1,7 @@
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import type { Plugin } from 'vite';
-import { absoluteUrl, allRouteMeta, homeMeta, ogImagePath, personJsonLd, type RouteMeta } from '../src/lib/seo.ts';
+import { absoluteUrl, allRouteMeta, homeMeta, ogImagePath, personJsonLd, resumeMeta, type RouteMeta } from '../src/lib/seo.ts';
 import { profile } from '../src/data/profile.ts';
 
 const escapeAttr = (value: string) =>
@@ -35,7 +35,7 @@ function sitemap(routes: RouteMeta[]) {
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
 }
 
-export function seoPlugin(): Plugin {
+export function seoPlugin({ resumeAvailable }: { resumeAvailable: boolean }): Plugin {
   let outDir = 'dist';
   let isBuild = false;
 
@@ -54,7 +54,7 @@ export function seoPlugin(): Plugin {
     closeBundle() {
       if (!isBuild) return;
       const template = readFileSync(path.join(outDir, 'index.html'), 'utf8');
-      const routes = allRouteMeta();
+      const routes = [...allRouteMeta(), resumeMeta];
 
       // Cloudflare Pages serves `/projects/cloudnova` from `projects/cloudnova.html`,
       // giving crawlers route-specific metadata without trailing-slash redirects.
@@ -65,7 +65,8 @@ export function seoPlugin(): Plugin {
         writeFileSync(file, applyMeta(template, route));
       }
 
-      writeFileSync(path.join(outDir, 'sitemap.xml'), sitemap(routes));
+      // The resume page is listed for crawlers only once the PDF exists.
+      writeFileSync(path.join(outDir, 'sitemap.xml'), sitemap(resumeAvailable ? routes : routes.filter((r) => r !== resumeMeta)));
     },
   };
 }

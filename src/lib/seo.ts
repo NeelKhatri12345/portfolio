@@ -30,6 +30,12 @@ export const certificationsMeta: RouteMeta = {
     'AWS Certified Solutions Architect – Associate and AWS Certified Cloud Practitioner certifications earned by Neel Khatri.',
 };
 
+export const resumeMeta: RouteMeta = {
+  path: '/resume',
+  title: `Resume — ${profile.name}`,
+  description: 'View or download the resume of Neel Khatri, a Computer Science Engineering (AI & ML) student focused on Cloud Computing, AWS, DevOps and AI/ML.',
+};
+
 export const notFoundMeta: RouteMeta = {
   path: '/404',
   title: `Page not found — ${profile.name}`,

@@ -305,7 +305,7 @@ function CaseStudyView({ project, cs }: { project: Project; cs: CaseStudy }) {
                 ))}
               </ul>
               {cs.scopeNote && (
-                <div className="mt-8 flex max-w-3xl gap-3 rounded-[var(--radius-md)] border border-line-strong bg-white/[0.02] p-4 sm:p-5">
+                <div className="mt-8 flex max-w-3xl gap-3 rounded-[var(--radius-md)] border border-line-strong bg-overlay/[0.02] p-4 sm:p-5">
                   <Info size={16} className="mt-0.5 shrink-0 text-accent-soft" aria-hidden="true" />
                   <p className="text-[14px] leading-relaxed text-fg-muted">
                     <span className="font-medium text-fg">Current scope. </span>
@@ -327,7 +327,7 @@ function CaseStudyView({ project, cs }: { project: Project; cs: CaseStudy }) {
                       rel="noopener noreferrer"
                       className="card card-interactive group flex items-center gap-4 p-5"
                     >
-                      <span className="flex size-11 shrink-0 items-center justify-center rounded-[var(--radius-md)] border border-line bg-white/[0.02] text-fg">
+                      <span className="flex size-11 shrink-0 items-center justify-center rounded-[var(--radius-md)] border border-line bg-overlay/[0.02] text-fg">
                         <GitHubIcon size={20} />
                       </span>
                       <span className="min-w-0 flex-1">
@@ -351,7 +351,7 @@ function CaseStudyView({ project, cs }: { project: Project; cs: CaseStudy }) {
       {/* Project navigation */}
       <nav aria-label="More case studies" className="border-t border-line">
         <div className="container-page grid gap-4 py-12 sm:grid-cols-3 sm:items-center">
-          <Link to={`/projects/${prev.slug}`} className="group flex flex-col gap-1 rounded-[var(--radius-md)] p-3 -m-3 transition-colors hover:bg-white/[0.02]">
+          <Link to={`/projects/${prev.slug}`} className="group flex flex-col gap-1 rounded-[var(--radius-md)] p-3 -m-3 transition-colors hover:bg-overlay/[0.02]">
             <span className="flex items-center gap-1.5 font-mono text-[11px] tracking-wider text-fg-subtle uppercase">
               <ArrowLeft size={13} aria-hidden="true" className="transition-transform group-hover:-translate-x-0.5" /> Previous
             </span>
@@ -364,7 +364,7 @@ function CaseStudyView({ project, cs }: { project: Project; cs: CaseStudy }) {
           </div>
           <Link
             to={`/projects/${next.slug}`}
-            className="group flex flex-col items-end gap-1 rounded-[var(--radius-md)] p-3 -m-3 text-right transition-colors hover:bg-white/[0.02]"
+            className="group flex flex-col items-end gap-1 rounded-[var(--radius-md)] p-3 -m-3 text-right transition-colors hover:bg-overlay/[0.02]"
           >
             <span className="flex items-center gap-1.5 font-mono text-[11px] tracking-wider text-fg-subtle uppercase">
               Next <ArrowRight size={13} aria-hidden="true" className="transition-transform group-hover:translate-x-0.5" />

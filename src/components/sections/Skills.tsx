@@ -18,7 +18,7 @@ export function Skills() {
         <Reveal className="card overflow-hidden">
           <ul className="divide-y divide-line">
             {skillGroups.map((group) => (
-              <li key={group.title} className="grid gap-4 px-6 py-6 transition-colors hover:bg-white/[0.012] sm:px-8 md:grid-cols-12 md:gap-8">
+              <li key={group.title} className="grid gap-4 px-6 py-6 transition-colors hover:bg-overlay/[0.012] sm:px-8 md:grid-cols-12 md:gap-8">
                 <div className="md:col-span-4 lg:col-span-3">
                   <h3 className="text-[15px] font-semibold text-fg">{group.title}</h3>
                   <p className="mt-1 text-[13px] leading-relaxed text-fg-subtle">{group.description}</p>
@@ -27,7 +27,7 @@ export function Skills() {
                   {group.skills.map((skill) => (
                     <li
                       key={skill.name}
-                      className="group/skill inline-flex h-9 items-center gap-2 rounded-[var(--radius-sm)] border border-line bg-white/[0.02] px-3 text-[13.5px] text-fg-muted transition-colors hover:border-line-strong hover:text-fg"
+                      className="group/skill inline-flex h-9 items-center gap-2 rounded-[var(--radius-sm)] border border-line bg-overlay/[0.02] px-3 text-[13.5px] text-fg-muted transition-colors hover:border-line-strong hover:text-fg"
                     >
                       <TechIcon name={skill.icon} size={15} className="text-fg-subtle transition-colors group-hover/skill:text-accent-soft" />
                       {skill.name}

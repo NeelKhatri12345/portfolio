@@ -32,7 +32,7 @@ Rules the UI follows:
 
 - Any field that is `null`, an empty string or an empty array is **hidden** — nothing broken or placeholder-like is ever rendered.
 - **Email / LinkedIn:** set `email` and `linkedinUrl` in `profile.ts`. They then appear in the profile's Connect list, the Contact section, footer, command palette and structured data automatically.
-- **Resume:** place your PDF at `public/resume/Neel-Khatri-Resume.pdf` (or change `resumePath`). The Resume buttons only appear when that file exists at build time.
+- **Resume:** place your PDF at `public/resume/Neel_Khatri_Resume.pdf` (or change `resumePath`). The hero View/Download Resume buttons, the Resume nav link, the command palette entry and the `/resume` viewer only activate when that file exists at build time.- **Themes:** dark is the default; the navbar toggle switches to light and remembers the choice. Colors are tokens in `src/styles/index.css` — the light palette lives under `:root[data-theme='light']`.
 - **Project status / year:** keep them `null` unless verified.
 - **Repository links:** a project's **View on GitHub** buttons appear whenever `repoUrl` is set. For projects split across several repositories, use `repos` (a list of `{ label, url }`) instead — each gets its own labelled button. Repositories must be public for visitors to open them.
 - **Extra case-study sections:** `caseStudy.sections` adds project-specific sections (e.g. module structure, pipeline, security) after the architecture diagram, as a grid or numbered steps.

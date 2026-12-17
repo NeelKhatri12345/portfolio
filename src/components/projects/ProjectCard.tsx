@@ -61,7 +61,7 @@ function Actions({ project }: { project: Project }) {
               href={repo.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="btn btn-sm border border-transparent text-fg-muted hover:border-line hover:bg-white/[0.04] hover:text-fg"
+              className="btn btn-sm border border-transparent text-fg-muted hover:border-line hover:bg-overlay/[0.04] hover:text-fg"
               aria-label={`${repo.label ? `${project.shortTitle} ${repo.label.toLowerCase()}` : `View ${project.shortTitle}`} on GitHub (opens in a new tab)`}
             >
               <GitHubIcon size={14} />
@@ -118,7 +118,7 @@ export function ProjectCard({ project, variant = 'standard', headingLevel = 'h3'
       </div>
 
       {isFeature && points.length > 0 && (
-        <div className="border-t border-line bg-white/[0.012] p-6 sm:p-7 lg:col-span-5 lg:border-t-0 lg:border-l lg:p-9">
+        <div className="border-t border-line bg-overlay/[0.012] p-6 sm:p-7 lg:col-span-5 lg:border-t-0 lg:border-l lg:p-9">
           <p className="eyebrow">{project.caseStudy ? 'Key capabilities' : 'Highlights'}</p>
           <ul className="mt-5 grid gap-3">
             {points.map((point) => (

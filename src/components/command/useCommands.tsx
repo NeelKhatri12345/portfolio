@@ -1,16 +1,17 @@
 import { useMemo, type ReactNode } from 'react';
 import { useNavigate } from 'react-router';
-import { ArrowUpRight, Award, Compass, FileDown, GraduationCap, House, LayoutGrid, Mail, MessageSquare, User, Wrench } from 'lucide-react';
+import { ArrowUpRight, Award, Compass, FileDown, GraduationCap, House, LayoutGrid, Mail, MessageSquare, Moon, Sun, User, Wrench } from 'lucide-react';
 import { GitHubIcon, LinkedInIcon } from '../icons/BrandIcons';
 import { caseStudies } from '../../data/projects';
 import { profile } from '../../data/profile';
 import { emailHref, resumeUrl } from '../../lib/site';
 import { moreLinks } from '../../lib/navigation';
 import { useSectionNavigation } from '../../hooks/useSectionNavigation';
+import { useTheme } from '../../lib/theme';
 
 export interface Command {
   id: string;
-  group: 'Navigate' | 'Case studies' | 'Links';
+  group: 'Navigate' | 'Case studies' | 'Links' | 'Preferences';
   label: string;
   hint?: string;
   keywords?: string;
@@ -44,6 +45,7 @@ function openExternal(url: string) {
 export function useCommands(): Command[] {
   const navigate = useNavigate();
   const goToSection = useSectionNavigation();
+  const { theme, toggleTheme } = useTheme();
 
   return useMemo(() => {
     const commands: Command[] = [
@@ -126,19 +128,26 @@ export function useCommands(): Command[] {
       });
     }
     if (resumeUrl) {
-      const url = resumeUrl;
-      commands.push({
-        id: 'resume',
-        group: 'Links',
+      commands.splice(3, 0, {
+        id: 'resume-page',
+        group: 'Navigate',
         label: 'Resume',
-        hint: 'PDF',
-        keywords: 'cv download',
+        hint: '/resume',
+        keywords: 'cv pdf download',
         icon: <FileDown {...iconProps} />,
-        external: true,
-        run: () => openExternal(url),
+        run: () => navigate('/resume'),
       });
     }
 
+    commands.push({
+      id: 'theme',
+      group: 'Preferences',
+      label: theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme',
+      keywords: 'theme appearance dark light mode',
+      icon: theme === 'dark' ? <Sun {...iconProps} /> : <Moon {...iconProps} />,
+      run: toggleTheme,
+    });
+
     return commands;
-  }, [navigate, goToSection]);
+  }, [navigate, goToSection, theme, toggleTheme]);
 }
